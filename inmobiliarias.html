@@ -80,6 +80,8 @@ h2.tit{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:0 0 1.6rem;max
 /* 6 video */
 .video{background:#fff}
 .video video{width:100%;height:auto;border:0}
+.video__caja{max-width:520px;margin-inline:auto}
+.video__caja video{width:100%;height:auto;border:0;display:block}
 .pie{margin:.75rem 0 0;font-size:.85rem;color:var(--gris)}
 
 /* 7 precio */
@@ -155,7 +157,7 @@ html.js .rev.on, html.js[data-anima="si"] .rev.on{opacity:1 !important;transform
 .cuenta--cerrada .cuenta__cerrado{display:block}
 .nojs .cuenta__cifras{display:none}
 html:not(.js) .cuenta__cifras{display:none}
-.siete__gr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.siete__gr{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
 .siete__foto img{width:100%;height:auto}
 .siete__foto video{width:100%;height:auto;display:block;border:0}
 @media (max-width:900px){.siete__gr{grid-template-columns:1fr}}
@@ -291,6 +293,12 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   </div>
 </div></section>
 
+<section class="seccion video" id="video"><div class="wrap">
+  <p class="et rev">El vídeo</p>
+  <h2 class="tit rev">Así trabajo con una agencia inmobiliaria.</h2>
+  <div class="video__caja rev"><video controls preload="metadata" playsinline poster="assets/inmobiliarias/nemi-inmo-poster.jpg" width="1080" height="1350"><source src="assets/inmobiliarias/nemi-inmo.mp4" type="video/mp4"></video></div>
+</div></section>
+
 <section class="seccion cuenta-mes" id="cuenta-mes"><div class="wrap">
   <p class="et rev">La cuenta</p>
   <h2 class="tit rev">Una sola venta paga 83 propietarios sentados.</h2>
@@ -339,7 +347,7 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
     <li><strong>El registro, línea a línea</strong>Contactos, respuestas, conversaciones, visitas concertadas y las que se presentan.</li>
     <li><strong>El informe el día 7</strong>De dónde vienen, dónde se caen y cuántos se sentaron.</li>
     <li><strong>Pararlo sin explicaciones</strong>El informe es tuyo aunque no sigas.</li>
-  </ul><div class="siete__foto rev"><video controls preload="metadata" playsinline poster="assets/inmobiliarias/nemi-inmo-poster.jpg" width="1080" height="1350"><source src="assets/inmobiliarias/nemi-inmo.mp4" type="video/mp4"></video></div></div>
+  </ul></div>
 </div></section>
 
 <section class="seccion faq" id="faq"><div class="wrap">

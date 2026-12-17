@@ -85,6 +85,8 @@ h2.tit{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:0 0 1.6rem;max
 /* 6 video */
 .video{background:#fff}
 .video video{width:100%;height:auto;border:0}
+.video__caja{max-width:880px;margin-inline:auto}
+.video__caja video{width:100%;height:auto;border:0;display:block}
 .pie{margin:.75rem 0 0;font-size:.85rem;color:var(--gris)}
 
 /* 7 precio */
@@ -265,7 +267,11 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   <table class="tabla rev"><thead><tr><th>Nombre</th><th>Teléfono</th><th>Hora aceptada</th><th>Fuente</th><th>Quién confirmó</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
 </div></section>
 
-</section>
+<section class="seccion video" id="video"><div class="wrap">
+  <p class="et rev">El vídeo</p>
+  <h2 class="tit rev">Así trabajo con una clínica de estética.</h2>
+  <div class="video__caja rev"><video controls preload="metadata" playsinline poster="assets/estetica-video-poster.jpg" width="1440" height="1080"><source src="assets/estetica-video.mp4" type="video/mp4"></video></div>
+</div></section>
 
 <section class="seccion precio" id="precio"><div class="wrap">
   <p class="et rev">El precio</p>

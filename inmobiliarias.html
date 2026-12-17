@@ -1,0 +1,420 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 al Día · inmobiliarias</title>
+<meta name="description" content="Traemos propietarios que quieren vender y los sentamos en tu despacho. 90 € por propietario sentado. Si no se sienta, no se paga.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/10aldia-isotipo-corto-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/10aldia-isotipo-corto-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/10aldia-isotipo-corto-180.png">
+<style>
+@font-face{font-family:DMSans;src:url(assets/fuentes/dm-sans-400.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{--verde:#2E5D50;--verdeClaro:#EAF1EC;--verdeTinta:#1F4639;--marino:#123253;--hueso:#FAF8F4;--oro:#D4AF6A;--gris:#5F5F5F;--linea:#E4E4E4}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{background:var(--hueso);color:var(--marino);font-family:DMSans,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+img,video{display:block;max-width:100%}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 3rem);margin-inline:auto}
+.seccion{padding-block:7rem}
+.et{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:var(--verdeTinta);margin:0 0 1rem}
+h2.tit{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;margin:0 0 1.6rem;max-width:22ch}
+
+/* 1 cabecera */
+.cab{position:sticky;top:0;z-index:50;height:64px;background:#fff;border-bottom:1px solid var(--linea);display:flex;align-items:center}
+.cab__in{display:flex;align-items:center;justify-content:space-between;gap:1rem;width:min(1180px,100% - 2rem);margin-inline:auto}
+.cab img{height:30px;width:auto}
+.cab__der{display:flex;align-items:center;gap:1rem;font-size:.82rem}
+.cab__precio{color:var(--marino)}
+.wa{background:var(--marino);color:var(--hueso);text-decoration:none;padding:.55rem .9rem;font-size:.78rem;font-weight:600;white-space:nowrap}
+
+/* 2 portada */
+.hero{display:grid;grid-template-columns:55% 45%;min-height:calc(100svh - 64px);background:var(--hueso)}
+.hero__tx{padding:clamp(2rem,4vw,4rem) clamp(1.25rem,3.5vw,3.5rem);display:flex;flex-direction:column;justify-content:center;gap:1.5rem}
+.hero h1{font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.02;margin:0;color:var(--marino)}
+.hero__sub{margin:0;max-width:42ch;font-size:clamp(.95rem,1.1vw,1.1rem);color:var(--marino)}
+.oferta{display:grid;grid-template-columns:auto 1fr;max-width:520px}
+.oferta b{background:var(--marino);color:var(--hueso);font-family:Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.4rem);padding:.6em .8em;display:flex;align-items:center}
+.oferta span{background:var(--verdeClaro);color:var(--marino);padding:.9em 1em;font-size:.9rem;display:flex;align-items:center}
+.btn{display:inline-block;align-self:flex-start;background:var(--verde);color:#fff;text-decoration:none;padding:.85rem 1.4rem;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+
+/* 3 problema */
+.problema{background:var(--hueso)}
+.problema__gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,4rem);align-items:start;margin-top:2rem}
+.problema__gr p{margin:0 0 1.1rem;max-width:46ch;color:var(--marino)}
+.problema__foto img{width:100%;height:auto}
+
+/* 4 pasos */
+.pasos{background:#fff}
+.paso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.25rem,4vw,3.5rem);align-items:center;margin-bottom:clamp(2rem,4vw,3.5rem);max-width:960px;margin-inline:auto}
+.paso:nth-of-type(even){grid-template-columns:minmax(0,1fr) auto}
+.paso:nth-of-type(even) .paso__c{order:2}
+.paso:nth-of-type(even) .paso__tx{order:1;text-align:right}
+.paso__c{width:clamp(140px,20vw,220px);aspect-ratio:1;border-radius:50%;overflow:hidden;border:6px solid var(--marino)}
+.paso__c img{width:100%;height:100%;object-fit:cover}
+.paso__n{font-size:.72rem;letter-spacing:.18em;color:var(--verdeTinta);font-weight:700;margin:0 0 .4rem}
+.paso h3{font-size:clamp(1.15rem,1.8vw,1.55rem);margin:0 0 .5rem;color:var(--marino)}
+.paso p{margin:0;color:var(--gris);max-width:44ch}
+.paso:nth-of-type(even) p{margin-left:auto}
+
+/* 5 panel */
+.panel{background:var(--verdeClaro)}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:2rem 0 .75rem}
+.cifras div{border-top:3px solid var(--verde);padding-top:.75rem}
+.cifras b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(2.4rem,5vw,4rem);line-height:1;color:var(--marino)}
+.cifras span{font-size:.85rem;color:var(--verdeTinta)}
+.nota{font-size:.85rem;color:var(--gris);margin:0 0 2rem}
+.tabla{width:100%;border-collapse:collapse;font-size:.9rem;background:#fff}
+.tabla th,.tabla td{text-align:left;padding:.8rem .9rem;border-bottom:1px solid var(--linea)}
+.tabla th{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--verdeTinta);font-weight:700}
+.tabla td{color:var(--gris)}
+
+/* 6 video */
+.video{background:#fff}
+.video video{width:100%;height:auto;border:0}
+.pie{margin:.75rem 0 0;font-size:.85rem;color:var(--gris)}
+
+/* 7 precio */
+.precio{background:var(--marino);color:var(--hueso)}
+.precio .et{color:var(--oro)}
+.precio h2{font-size:clamp(2rem,4.4vw,3.6rem);color:var(--hueso);margin:0 0 1.5rem;max-width:24ch}
+.precio h2 em{font-style:normal;color:var(--oro)}
+.precio p{margin:0 0 .4rem;color:var(--hueso);font-size:1.05rem}
+.precio .mini{margin-top:1.6rem;font-size:.85rem;color:#D8DEE6}
+
+/* 8 siete dias */
+.siete{background:#fff}
+.siete ul{list-style:none;padding:0;margin:1.5rem 0 0;max-width:56ch}
+.siete li{position:relative;padding-left:1.6rem;margin-bottom:.9rem;color:var(--marino)}
+.siete li:before{content:'';position:absolute;left:0;top:.6em;width:.6rem;height:.15rem;background:var(--verde)}
+.siete strong{display:block;color:var(--marino)}
+
+/* 9 preguntas */
+.faq{background:var(--hueso)}
+.faq details{border-top:1px solid var(--linea);padding:1.1rem 0;max-width:60rem}
+.faq details:last-of-type{border-bottom:1px solid var(--linea)}
+.faq summary{cursor:pointer;font-weight:700;color:var(--marino);font-size:1.02rem;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';float:right;color:var(--verdeTinta);font-weight:700}
+.faq details[open] summary::after{content:'–'}
+.faq p{margin:.85rem 0 0;max-width:58ch;color:var(--gris)}
+
+/* 10 cierre */
+.cierre{background:var(--verdeClaro)}
+.cierre h2{font-size:clamp(2.6rem,7vw,6rem);margin:0 0 .75rem;color:var(--marino)}
+.cierre .esl{font-size:clamp(1rem,1.6vw,1.3rem);color:var(--verdeTinta);font-weight:700;margin:0 0 1.5rem}
+.cierre a.mail{color:var(--marino);text-decoration:underline}
+.cierre .btn{margin-top:1.5rem}
+.cierre__gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,300px);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.cierre__foto{margin:0;justify-self:end;width:min(100%,300px)}
+.cierre__foto img{display:block;width:100%;height:auto;border-radius:50%}
+.cierre__foto figcaption{margin-top:.6rem;text-align:center;font-size:.78rem;color:var(--gris)}
+@media (max-width:900px){.cierre__gr{grid-template-columns:1fr}.cierre__foto{justify-self:start;width:min(100%,230px)}}
+.pie-pag{border-top:1px solid var(--linea);margin-top:3rem;padding-top:1.25rem;font-size:.8rem;color:var(--gris)}
+
+/* revelado */
+html.js .rev:not(.on){opacity:0;transform:translateY(14px)}
+.rev{transition:opacity .5s ease,transform .5s ease}
+.rev.on{opacity:1;transform:none}
+html.js .rev.on, html.js[data-anima="si"] .rev.on{opacity:1 !important;transform:none !important}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .seccion{padding-block:3.5rem}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero__foto{order:2}
+  .hero__foto img{height:58vh}
+  .problema__gr{grid-template-columns:1fr}
+  .paso,.paso:nth-of-type(even){grid-template-columns:1fr;text-align:left}
+  .paso:nth-of-type(even) .paso__c,.paso:nth-of-type(even) .paso__tx{order:0;text-align:left}
+  .paso:nth-of-type(even) p{margin-left:0}
+  .paso__c{margin-inline:auto}
+  .cifras{grid-template-columns:1fr}
+  .cab__precio{display:none}
+  .tabla{font-size:.82rem}
+}
+
+.cuenta{margin:0 0 .5rem;padding:1rem 1.1rem 1.2rem;background:var(--marino);max-width:520px}
+.cuenta__cifras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+.cuenta__b{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.cuenta__b b{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1;color:#D4AF6A;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cuenta__b span{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#EBD9DE;margin-top:.35rem}
+.cuenta__frase{margin:.9rem 0 0;font-size:.92rem;color:#FFFFFF;font-weight:700}
+.cuenta__mini{margin:.3rem 0 0;font-size:.76rem;color:#C9D2DC}
+.cuenta--cerrada .cuenta__cifras{display:none}
+.cuenta--cerrada:after{content:''}
+.cuenta__cerrado{display:none;font-family:Georgia,serif;font-size:clamp(1.3rem,2.4vw,1.9rem);color:#D4AF6A;margin:0}
+.cuenta--cerrada .cuenta__cerrado{display:block}
+.nojs .cuenta__cifras{display:none}
+html:not(.js) .cuenta__cifras{display:none}
+.siete__gr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
+.siete__foto img{width:100%;height:auto}
+@media (max-width:900px){.siete__gr{grid-template-columns:1fr}}
+
+.inc{margin-top:2rem;border-left:4px solid var(--verde);padding:.2rem 0 .2rem 1.1rem;max-width:56ch}
+.inc__tit{margin:0;font-family:Georgia,serif;font-size:clamp(1.15rem,1.9vw,1.5rem);color:var(--marino)}
+.inc__cond{margin:.5rem 0 0;font-size:.9rem;color:var(--gris)}
+.comentarios{background:var(--verdeClaro)}
+.com__lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem);margin:2rem 0}
+.com{border:1px solid rgba(154,68,92,.2);background:#fff;padding:1.2rem;min-height:120px}
+.com__hueco{margin:0;font-size:.9rem;color:var(--gris);font-style:italic}
+.com__form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:640px}
+.com__form label{display:flex;flex-direction:column;gap:.4rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--verdeTinta)}
+.com__form input,.com__form textarea{font-family:inherit;font-size:.95rem;padding:.7rem .8rem;border:1px solid rgba(18,50,83,.3);background:#fff;color:var(--marino)}
+.com__ancho{grid-column:1/-1}
+.com__form .btn{justify-self:start;border:0;cursor:pointer}
+@media (max-width:900px){.com__lista{grid-template-columns:1fr}.com__form{grid-template-columns:1fr}}
+
+.problema__foto{position:relative;overflow:hidden}
+.problema__foto img{width:100%;height:auto;display:block;filter:none}
+.paso__retrato{margin:1.1rem 0 0;max-width:420px;border:1px solid rgba(18,50,83,.35);background:#fff}
+.paso__retrato img{width:100%;height:auto;display:block}
+.paso__retrato figcaption{font-size:.72rem;letter-spacing:.04em;color:var(--gris);padding:.45rem .6rem;border-top:1px solid rgba(18,50,83,.2)}
+.paso:nth-of-type(even) .paso__retrato{margin-left:auto}
+@media (max-width:900px){.paso__retrato{max-width:100%;margin-inline:auto}}
+
+.cab__marca{display:flex;align-items:center;gap:.6rem}
+.cab__marca img{height:30px;width:auto}
+.cab__marca span{font-family:Georgia,serif;font-size:1.05rem;color:var(--marino)}
+
+.hero__iso{display:block;width:48px;height:48px;margin:0 0 .5rem}
+.hero__marca{display:block;width:min(520px,80%);height:auto;margin:0 0 .8rem}
+@media (max-width:900px){.hero__marca{width:80%}}
+a[href*="wa.me"]{display:inline-flex;align-items:center;gap:.55rem;background:#25D366 !important;color:#0B141A !important;text-decoration:none;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;line-height:1;border:0;box-shadow:0 2px 0 rgba(11,20,26,.18)}
+a[href*="wa.me"]:hover{background:#1EBE5A !important}
+a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
+/* inmobiliarias: datos, cuenta y objeción */
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;border-top:1px solid var(--linea);margin-top:2.5rem;padding-top:1.5rem}
+.dato b{display:block;font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:var(--verdeTinta)}
+.dato span{display:block;font-size:.82rem;color:var(--gris);margin-top:.5rem;max-width:30ch}
+.fuente{font-size:.75rem;color:var(--gris);margin:1.1rem 0 0;max-width:70ch}
+.fuente a{color:var(--verdeTinta)}
+.cuadro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start;margin:1rem 0 1.5rem}
+.cuadro__tx p{margin:0 0 1.1rem;max-width:46ch;color:var(--marino);font-size:1.02rem}
+.cuadro__nums{border-top:1px solid rgba(18,50,83,.25)}
+.cuadro__fila{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;border-bottom:1px solid rgba(18,50,83,.25);padding:.85rem 0}
+.cuadro__fila span{font-size:.85rem;color:var(--gris);max-width:30ch}
+.cuadro__fila b{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.4rem,2.4vw,2rem);color:var(--marino);white-space:nowrap}
+.cuenta-mes{background:var(--verdeClaro)}
+.objecion{background:#fff}
+.objecion__tx p{font-family:Georgia,serif;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.5;max-width:52ch;margin:0 0 1rem;color:var(--marino)}
+.objecion__tx p:last-child{font-family:DMSans,Helvetica,Arial,sans-serif;font-size:1rem;color:var(--gris)}
+.pantalla{border:1px solid rgba(18,50,83,.35);background:#fff;max-width:900px}
+.pantalla__barra{display:flex;align-items:center;gap:.4rem;padding:.6rem .8rem;border-bottom:1px solid rgba(18,50,83,.2);background:#F2F5F8}
+.pantalla__barra span{width:9px;height:9px;border-radius:50%;background:#C3CCD6}
+.pantalla__barra em{font-style:normal;font-size:.72rem;letter-spacing:.08em;color:var(--gris);margin-left:.6rem}
+.pantalla__cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding:1rem .9rem}
+.pantalla__cifras b{display:block;font-family:Georgia,serif;font-size:2rem;color:var(--marino)}
+.pantalla__cifras span{font-size:.72rem;color:var(--gris)}
+.pend{color:#8A8A8A;font-style:italic}
+@media (max-width:900px){.datos{grid-template-columns:1fr}.cuadro{grid-template-columns:1fr}.tabla th:nth-child(3),.tabla td:nth-child(3),.tabla th:nth-child(5),.tabla td:nth-child(5){display:none}.faq summary{padding-right:1.5rem}}
+</style>
+<body>
+<header class="cab"><div class="cab__in">
+  <div class="cab__marca"><img src="assets/10aldia-isotipo-corto-512.png" alt="" width="690" height="390"><span>10 al Día</span></div>
+  <div class="cab__der"><span class="cab__precio">90 € por propietario</span><a class="wa" href="https://wa.me/34623934095?text=Hola%2C%20quiero%20que%20me%20traig%C3%A1is%20propietarios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Hablar por WhatsApp</a></div>
+</div></header>
+
+<section class="hero">
+  <div class="hero__tx">
+    <div class="cuenta" id="cuenta" aria-live="polite">
+      <div class="cuenta__cifras">
+        <div class="cuenta__b"><b data-d="dias">00</b><span>Días</span></div>
+        <div class="cuenta__b"><b data-d="horas">00</b><span>Horas</span></div>
+        <div class="cuenta__b"><b data-d="minutos">00</b><span>Minutos</span></div>
+        <div class="cuenta__b"><b data-d="segundos">00</b><span>Segundos</span></div>
+      </div>
+      <p class="cuenta__frase">Hasta el 10 de enero no se cobra nada.</p>
+      <p class="cuenta__cerrado">El plazo se ha cerrado.</p>
+      <p class="cuenta__mini">Cuando llegue a cero, el plazo se cierra y no vuelve a abrirse. Fecha límite: 10 de enero de 2027, 00:00, hora de Madrid.</p>
+    </div>
+    <p class="et rev">Valencia · agencias inmobiliarias</p>
+    <img class="hero__iso" src="assets/10aldia-isotipo-corto-512.png" alt="" width="48" height="48">
+    <img class="hero__marca" src="assets/inmobiliarias/10aldia-logo-sin-frase-1600.png" alt="10 al Día" width="1600" height="400">
+    <h1 class="rev">Diez propietarios al día, sentados en tu mesa.</h1>
+    <p class="hero__sub rev">Traemos personas que han decidido vender su casa y les damos hora contigo. Pagas solo si se sientan.</p>
+    <div class="oferta rev"><b>90 €</b><span>por propietario sentado, sin cuota ni permanencia</span></div>
+    <a class="btn rev" href="#como">Ver cómo funciona</a>
+  </div>
+  <div class="hero__foto"><img src="assets/inmobiliarias/hero-nemi-telefono-cara-original-20261217.jpg" alt="Nemi, protagonista de 10 al Día, hablando por teléfono" width="1122" height="1402"></div>
+</section>
+
+<section class="seccion problema" id="problema"><div class="wrap">
+  <p class="et rev">El problema</p>
+  <h2 class="tit rev">El cartel lleva once meses puesto. La visita no llega.</h2>
+  <div class="problema__gr">
+    <div class="rev">
+      <p>Son las nueve y media de un martes. Tu comercial mira el móvil. Tú miras la agenda: dos valoraciones esta semana, y las dos de gente que todavía no ha decidido vender.</p>
+      <p>El mercado se ha dado la vuelta. Las compraventas cayeron un 22,4&nbsp;% en octubre, la mayor caída en tres años. El precio de la vivienda sigue un 11,9&nbsp;% arriba.</p>
+      <p>No te falta un portal, ni un cartel, ni un anuncio. Te falta el propietario sentado delante de ti.</p>
+    </div>
+    <div class="problema__foto rev"><img src="assets/jose-fundador-20261217-v4.jpg" alt="José, fundador de 10 al Día" width="1254" height="1254"></div>
+  </div>
+  <div class="datos rev">
+    <div class="dato"><b>−22,4 %</b><span>compraventas de vivienda inscritas en octubre, frente a octubre de 2025</span></div>
+    <div class="dato"><b>52.172</b><span>compraventas de viviendas inscritas en octubre de 2026</span></div>
+    <div class="dato"><b>+11,9 %</b><span>precio de la vivienda en el tercer trimestre, interanual</span></div>
+  </div>
+  <p class="fuente rev">Fuente: INE. <a href="https://www.ine.es/dyngs/Prensa/ETDP1026.htm" target="_blank" rel="noopener">Estadística de Transmisiones de Derechos de la Propiedad, octubre de 2026</a> (datos provisionales, 16/12/2026). <a href="https://www.ine.es/dyngs/Prensa/IPV3T26.htm" target="_blank" rel="noopener">Índice de Precios de Vivienda, tercer trimestre de 2026</a> (4/12/2026).</p>
+</div></section>
+
+<section class="seccion pasos" id="como"><div class="wrap">
+  <p class="et rev">Cómo funciona</p>
+  <h2 class="tit rev">Lo que hacemos, en tres pasos.</h2>
+  <div class="paso rev"><div class="paso__c"><img src="assets/inmobiliarias/paso-1-telefono.jpg" alt="" width="1200" height="1800"></div><div class="paso__tx"><p class="paso__n">#1</p><h3>Hablo con quien ya ha decidido vender</h3><p>Gente que quiere vender su casa o ha pedido una valoración. No compro listas. Ni las quiero.</p></div></div>
+  <div class="paso rev"><div class="paso__c"><img src="assets/inmobiliarias/paso-2-documentos.jpg" alt="" width="1200" height="800"></div><div class="paso__tx"><p class="paso__n">#2</p><h3>Cada visita queda registrada</h3><p>Nombre, teléfono, dirección y la hora que ha aceptado. Sin fila, no hay factura.</p><figure class="paso__retrato"><img src="assets/jose-cierre-20261217.jpg" alt="José cerrando el registro de citas" width="1600" height="900"><figcaption>José · 10 al Día · Valencia</figcaption></figure></div></div>
+  <div class="paso rev"><div class="paso__c"><img src="assets/inmobiliarias/paso-3-llaves.jpg" alt="" width="1200" height="801"></div><div class="paso__tx"><p class="paso__n">#3</p><h3>Si no se sienta, no se cobra</h3><p>Solo pagas por el propietario que se sienta en tu despacho. Si no aparece, no pagas. Así de simple.</p></div></div>
+</div></section>
+
+<section class="seccion panel" id="panel"><div class="wrap">
+  <p class="et rev">El panel</p>
+  <h2 class="tit rev">Tú lo ves todo. Sin preguntarme a mí.</h2>
+  <p class="nota rev">Esto es lo que verás. Los huecos se llenan con tu agencia dentro.</p>
+  <div class="pantalla rev">
+    <div class="pantalla__barra"><span></span><span></span><span></span><em>10 al Día · propietarios</em></div>
+    <div class="pantalla__cifras"><div><b>—</b><span>Llegaron</span></div><div><b>—</b><span>Se sentaron</span></div><div><b>—</b><span>No se sentaron</span></div></div>
+    <table class="tabla"><thead><tr><th>Nombre</th><th>Teléfono</th><th>Dirección</th><th>Hora aceptada</th><th>Quién confirmó</th></tr></thead><tbody>
+      <tr><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td></tr>
+      <tr><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td></tr>
+      <tr><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td><td class="pend">pendiente</td></tr>
+    </tbody></table>
+  </div>
+</div></section>
+
+<section class="seccion cuenta-mes" id="cuenta-mes"><div class="wrap">
+  <p class="et rev">La cuenta</p>
+  <h2 class="tit rev">Una sola venta paga 83 propietarios sentados.</h2>
+  <div class="cuadro rev">
+    <div class="cuadro__tx">
+      <p>Pongamos una casa de 250.000 € y una comisión del 3 %: 7.500 €.</p>
+      <p>A 90 € por propietario sentado, esa sola venta paga 83 asientos.</p>
+      <p>Si vendes más, mejor.</p>
+    </div>
+    <div class="cuadro__nums">
+      <div class="cuadro__fila"><span>Comisión de una venta de 250.000 € al 3 %</span><b>7.500 €</b></div>
+      <div class="cuadro__fila"><span>Precio de un propietario sentado</span><b>90 €</b></div>
+      <div class="cuadro__fila"><span>Asientos que paga esa venta</span><b>83</b></div>
+    </div>
+  </div>
+  <p class="nota rev">Cuenta redonda, sin IVA ni gastos. La comisión y el precio de venta reales son los de tu agencia.</p>
+</div></section>
+
+<section class="seccion precio" id="precio"><div class="wrap">
+  <p class="et rev">El precio</p>
+  <h2 class="rev">Noventa euros por <em>propietario sentado</em>.</h2>
+  <p class="rev">Sin cuota de alta.</p>
+  <p class="rev">Sin permanencia.</p>
+  <p class="rev">Sin mínimos.</p>
+  <div class="inc rev">
+    <p class="inc__tit">Los tres primeros propietarios que se sienten en tu agencia pagan 45 € en vez de 90 €.</p>
+    <p class="inc__cond">Solo los tres primeros de cada agencia. A partir del cuarto, 90 €.</p>
+  </div>
+  <p class="mini rev">Hasta el 10 de enero no se cobra nada.</p>
+</div></section>
+
+<section class="seccion objecion" id="objecion"><div class="wrap">
+  <p class="et rev">La objeción</p>
+  <h2 class="tit rev">«Ya tengo quien me trae propietarios.»</h2>
+  <div class="objecion__tx rev">
+    <p>Perfecto. Pregúntale cuántas valoraciones trajo el mes pasado y cuánto te costó cada una.</p>
+    <p>Si lo sabe y el número te vale, no me necesitas.</p>
+    <p>Si no te lo puede decir, ese es justo el problema.</p>
+  </div>
+</div></section>
+
+<section class="seccion siete" id="siete"><div class="wrap">
+  <p class="et rev">Los siete días</p>
+  <h2 class="tit rev">Siete días para verlo con tus ojos.</h2>
+  <div class="siete__gr"><ul class="rev">
+    <li><strong>El registro, línea a línea</strong>Contactos, respuestas, conversaciones, visitas concertadas y las que se presentan.</li>
+    <li><strong>El informe el día 7</strong>De dónde vienen, dónde se caen y cuántos se sentaron.</li>
+    <li><strong>Pararlo sin explicaciones</strong>El informe es tuyo aunque no sigas.</li>
+  </ul><div class="siete__foto rev"><img src="assets/inmobiliarias/nemi-carpeta-20261217.jpg" alt="Nemi, asesora inmobiliaria, con una carpeta" width="1448" height="1086"></div></div>
+</div></section>
+
+<section class="seccion faq" id="faq"><div class="wrap">
+  <p class="et rev">Preguntas</p>
+  <h2 class="tit rev">Lo que suele preguntarse.</h2>
+  <details><summary>¿Qué es un propietario sentado?</summary><p>Alguien que quiere vender o se lo está pensando en serio. Con nombre, teléfono y una hora aceptada. Se sienta en tu despacho. No es un clic ni un formulario.</p></details>
+  <details><summary>¿Qué pasa si un mes no viene nadie?</summary><p>No pagas. Solo se factura lo que se sienta.</p></details>
+  <details><summary>¿Cuánto tardo en llegar a diez?</summary><p>Empezamos con tres. Diez en el tercer mes. Diez el primer lunes no lo prometemos.</p></details>
+  <details><summary>¿Tengo que cambiar mi agenda?</summary><p>No. Trabajamos sobre la que ya tienes.</p></details>
+  <details><summary>¿Trabajáis solo en Valencia?</summary><p>Empezamos en Valencia. Si estás fuera, escríbenos y lo miramos.</p></details>
+</div></section>
+
+<section class="seccion comentarios" id="comentarios"><div class="wrap">
+  <p class="et rev">Comentarios</p>
+  <h2 class="tit rev">Lo que dicen quienes lo han probado.</h2>
+  <p class="nota rev">Publicamos los comentarios buenos y los malos. Si algo no funciona, queremos saberlo.</p>
+  <div class="com__lista rev">
+    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
+  </div>
+  <form class="com__form rev" action="mailto:hola@10aldia.com?subject=Comentario%20desde%20la%20web" method="post" enctype="text/plain">
+    <label>Nombre<input type="text" name="nombre" required></label>
+    <label>Agencia<input type="text" name="agencia" required></label>
+    <label class="com__ancho">Comentario<textarea name="comentario" rows="4" required></textarea></label>
+    <button class="btn" type="submit">Enviar comentario</button>
+  </form>
+</div></section>
+
+<footer class="seccion cierre" id="cierre"><div class="wrap">
+  <div class="cierre__gr">
+  <div class="cierre__tx">
+  <h2 class="rev">10 al Día</h2>
+  <p class="esl rev">Propietarios sentados, no promesas.</p>
+  <p class="rev"><a class="mail" href="mailto:hola@10aldia.com">hola@10aldia.com</a></p>
+  <a class="btn rev" href="https://wa.me/34623934095?text=Hola%2C%20quiero%20que%20me%20traig%C3%A1is%20propietarios"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Hablar por WhatsApp</a>
+  </div>
+  <figure class="cierre__foto rev">
+    <img src="assets/inmobiliarias/jose-10aldia-com-20261217.jpg" alt="José, fundador de 10 al Día" width="1254" height="1254">
+    <figcaption>José · fundador de 10 al Día</figcaption>
+  </figure>
+  </div>
+  <p class="pie-pag"><a href="index.html">10 al Día</a> · José · Valencia · 2026</p>
+</div></footer>
+
+<script>
+(function(){var e=document.querySelectorAll(".rev");
+if(!("IntersectionObserver" in window)){for(var i=0;i<e.length;i++)e[i].classList.add("on");return;}
+var o=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++){if(en[i].isIntersecting){en[i].target.classList.add("on");o.unobserve(en[i].target);}}},{rootMargin:"0px 0px -8% 0px"});
+for(var j=0;j<e.length;j++)o.observe(e[j]);})();
+</script>
+<script>
+(function(){
+  var caja=document.getElementById("cuenta");
+  if(!caja) return;
+  var FIN=Date.UTC(2027,0,9,23,0,0);
+  var b={dias:caja.querySelector("[data-d=dias]"),horas:caja.querySelector("[data-d=horas]"),minutos:caja.querySelector("[data-d=minutos]"),segundos:caja.querySelector("[data-d=segundos]")};
+  function dos(n){return (n<10?"0":"")+n;}
+  function pinta(){
+    var falta=FIN-Date.now();
+    if(falta<=0){
+      b.dias.textContent="00";b.horas.textContent="00";b.minutos.textContent="00";b.segundos.textContent="00";
+      caja.classList.add("cuenta--cerrada");
+      clearInterval(t);
+      return;
+    }
+    var s=Math.floor(falta/1000);
+    b.dias.textContent=String(Math.floor(s/86400));
+    b.horas.textContent=dos(Math.floor(s%86400/3600));
+    b.minutos.textContent=dos(Math.floor(s%3600/60));
+    b.segundos.textContent=dos(s%60);
+  }
+  var t=setInterval(pinta,1000);
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  var e=document.querySelectorAll(".rev");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function todo(){for(var i=0;i<e.length;i++)e[i].classList.add("on");}
+  if(reduce||!("IntersectionObserver" in window)){todo();return;}
+  var o=new IntersectionObserver(function(en){for(var i=0;i<en.length;i++){if(en[i].isIntersecting){en[i].target.classList.add("on");o.unobserve(en[i].target);}}},{rootMargin:"0px 0px -8% 0px"});
+  for(var j=0;j<e.length;j++)o.observe(e[j]);
+  setTimeout(todo,2000);
+})();
+</script>
+</body></html>

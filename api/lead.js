@@ -175,6 +175,22 @@ module.exports = async function handler(req, res) {
     `Fecha: ${new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}`,
   ].filter(Boolean).join("\n");
 
+  // 1) guardar en el CRM (best effort: si falla, el correo sale igual)
+  try {
+    if (process.env.LEAD10_TOKEN) {
+      const rc = await fetch("https://nemesiis.com/api/lead10", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-lead-token": process.env.LEAD10_TOKEN },
+        body: JSON.stringify({ nombre, negocio: clinica, telefono, comentario, tipo }),
+        signal: AbortSignal.timeout(6000),
+      });
+      if (!rc.ok) console.error("[10aldia crm]", rc.status);
+    }
+  } catch (e) {
+    console.error("[10aldia crm]", e && e.message);
+  }
+
+  // 2) aviso por correo
   try {
     await enviarCorreo(cfg, `[10 al Día] ${tipoTxt} · ${nombre}`, cuerpo);
   } catch (e) {

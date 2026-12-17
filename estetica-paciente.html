@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulación gratis · estética · 10 al Día</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/10aldia-isotipo-corto-32.png">
+<link rel="canonical" href="https://10aldia.com/estetica-paciente.html">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Sube una foto y te decimos gratis qué tratamiento de estética te pega y un precio orientativo. Te responde una clínica de Valencia.">
+<style>
+@font-face{font-family:DMSans;src:url(assets/fuentes/dm-sans-400.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{--marino:#123253;--rosa:#C86B85;--verde:#2E5D50;--hueso:#FAF8F4;--gris:#5F5F5F;--linea:#E4E4E4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--hueso);color:var(--marino);font-family:DMSans,Helvetica,Arial,sans-serif;line-height:1.55}
+.wrap{width:min(760px,100% - 2.5rem);margin-inline:auto}
+header{padding:1.2rem 0;border-bottom:1px solid var(--linea);background:#fff}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header img{height:30px;width:auto}
+header a{color:inherit;text-decoration:none;font-size:.85rem;font-weight:600}
+main{padding:clamp(2rem,6vw,4rem) 0 2rem}
+.et{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;margin:0 0 .9rem}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2rem,5.5vw,3.3rem);line-height:1.05;letter-spacing:-.01em;margin:0 0 1rem}
+.sub{font-size:clamp(1.02rem,1.6vw,1.2rem);margin:0 0 1.5rem;max-width:46ch}
+ul.puntos{list-style:none;padding:0;margin:0 0 2rem;max-width:52ch}
+ul.puntos li{position:relative;padding-left:1.4rem;margin-bottom:.5rem}
+ul.puntos li:before{content:'';position:absolute;left:0;top:.55em;width:.55rem;height:.15rem;background:#C86B85}
+form{background:#fff;border:1px solid var(--linea);padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem;max-width:560px}
+label{display:flex;flex-direction:column;gap:.4rem;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+input,textarea{font-family:inherit;font-size:1rem;padding:.75rem .8rem;border:1px solid rgba(18,50,83,.3);background:#fff;color:var(--marino);width:100%}
+textarea{resize:vertical}
+button{background:#C86B85;color:#fff;border:0;padding:1rem 1.3rem;font-family:inherit;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;cursor:pointer;justify-self:start}
+button[disabled]{opacity:.6;cursor:wait}
+.legal{font-size:.78rem;color:var(--gris);margin:0}
+.form-msg{margin:0;font-weight:600}
+footer{border-top:1px solid var(--linea);padding:1.5rem 0 2.5rem;font-size:.8rem;color:var(--gris)}
+footer a{color:inherit}
+.caso{margin:0 0 2rem;font-size:.95rem;color:var(--gris)}
+@media(max-width:700px){header .wrap{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="wrap"><a href="index.html"><img src="assets/10aldia-isotipo-corto-512.png" alt="10 al Día" width="690" height="390">10 al Día</a><a href="index.html">Inicio</a></div></header>
+<main><div class="wrap">
+<p class="et">Estética · Valencia</p>
+<h1>Mira cómo te quedaría. Gratis.</h1>
+<p class="sub">Sube una foto y te decimos qué tratamiento te pega —bótox, ácido hialurónico, láser— y un precio orientativo.</p>
+<ul class="puntos"><li>Te responde una clínica de Valencia, no un bot.</li><li>En menos de 24 h, por WhatsApp.</li><li>Gratis y sin compromiso.</li></ul>
+<form action="/api/lead" method="post">
+  <input type="hidden" name="tipo" value="demanda-estetica">
+  <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <label>Nombre<input type="text" name="nombre" required autocomplete="name"></label>
+  <label>WhatsApp<input type="tel" name="telefono" required autocomplete="tel" placeholder="600 000 000"></label>
+  <label>¿Qué te gustaría mejorar?<textarea name="comentario" rows="3" placeholder="Por ejemplo: arrugas en la frente, ojeras, flacidez..."></textarea></label>
+  <button type="submit">Quiero mi simulación gratis</button>
+  <p class="form-msg" role="status" style="display:none"></p>
+  <p class="legal">Al enviar aceptas que te contactemos por teléfono o WhatsApp para darte esta información. Sin compromiso y sin coste.</p>
+</form>
+<script src="assets/10aldia-form.js" defer></script>
+
+</div></main>
+<footer><div class="wrap">10 al Día · Valencia · <a href="mailto:hola@10aldia.com">hola@10aldia.com</a> · <a href="https://10aldia.com/">10aldia.com</a> · <a href="estetica.html">¿Eres clínica? →</a></div></footer>
+</body></html>

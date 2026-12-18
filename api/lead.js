@@ -155,6 +155,13 @@ module.exports = async function handler(req, res) {
   const barrio = limpiar(b.barrio || b.zona, 80);
   const zona = barrio;
   const tipo = limpiar(b.tipo, 30) || "web";
+  const utm_source = limpiar(b.utm_source, 120);
+  const utm_medium = limpiar(b.utm_medium, 120);
+  const utm_campaign = limpiar(b.utm_campaign, 120);
+  const utm_content = limpiar(b.utm_content, 120);
+  const utm_term = limpiar(b.utm_term, 120);
+  const pagina_origen = limpiar(b.pagina_origen, 80);
+  const referrer = limpiar(b.referrer, 300);
 
   if (nombre.length < 2) return res.status(400).json({ ok: false, error: "Falta el nombre." });
   if (!telefono && comentario.length < 5) return res.status(400).json({ ok: false, error: "Déjanos un teléfono o un comentario." });
@@ -180,6 +187,7 @@ module.exports = async function handler(req, res) {
     ciudad ? `Ciudad:    ${ciudad}` : "",
     provincia ? `Provincia: ${provincia}` : "",
     barrio ? `Barrio:    ${barrio}` : "",
+    (utm_source || utm_medium || utm_campaign) ? `Origen:    ${[utm_source, utm_medium, utm_campaign].filter(Boolean).join(" / ")}` : "",
     "",
     "Comentario:",
     comentario || "(no ha escrito nada)",
@@ -193,7 +201,7 @@ module.exports = async function handler(req, res) {
       const rc = await fetch("https://nemesiis.com/api/lead10", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-lead-token": process.env.LEAD10_TOKEN },
-        body: JSON.stringify({ nombre, negocio: clinica, telefono, comentario, tipo, ciudad, provincia, barrio, zona }),
+        body: JSON.stringify({ nombre, negocio: clinica, telefono, comentario, tipo, ciudad, provincia, barrio, zona, utm_source, utm_medium, utm_campaign, utm_content, utm_term, pagina_origen, referrer }),
         signal: AbortSignal.timeout(6000),
       });
       if (!rc.ok) console.error("[10aldia crm]", rc.status);

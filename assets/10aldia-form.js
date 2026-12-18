@@ -7,6 +7,10 @@
       var data = new FormData(f);
       var payload = {};
       data.forEach(function (v, k) { payload[k] = v; });
+      var atr = window.__10aldia_atribucion ? window.__10aldia_atribucion() : {};
+      Object.keys(atr).forEach(function (k) { if (payload[k] == null || payload[k] === '') payload[k] = atr[k]; });
+      payload.pagina_origen = payload.pagina_origen || (location.pathname.split('/').pop() || 'index.html');
+      payload.referrer = payload.referrer || (document.referrer || '').slice(0, 300);
       var msg = f.querySelector('.form-msg');
       var btn = f.querySelector('button[type="submit"]');
       var original = btn ? btn.innerHTML : '';

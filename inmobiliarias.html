@@ -221,6 +221,24 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
 @media (max-width:900px){.datos{grid-template-columns:1fr}.cuadro{grid-template-columns:1fr}.tabla th:nth-child(3),.tabla td:nth-child(3),.tabla th:nth-child(5),.tabla td:nth-child(5){display:none}.faq summary{padding-right:1.5rem}}
 </style>
 <style>.cab__inicio{color:var(--marino);text-decoration:none;font-weight:700}.cab__inicio:hover{text-decoration:underline}</style>
+<style id="cs-prueba">
+.pru4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.8rem 0 2.2rem}
+.pru4__i{background:#fff;border-top:3px solid var(--oro);padding:1.05rem 1.15rem}
+.pru4__n{display:block;font-size:.68rem;letter-spacing:.16em;font-weight:700;color:var(--gris);margin:0 0 .3rem}
+.pru4__i h3{font-size:clamp(1.1rem,1.5vw,1.35rem);margin:0 0 .3rem}
+.pru4__i p{margin:0;color:var(--gris);font-size:.95rem}
+.cs-caso{border-left:4px solid var(--oro);padding:.15rem 0 .15rem 1.1rem;max-width:70ch;margin:0 0 2.5rem}
+.cs-caso p{margin:0;color:var(--gris)}
+.cs-caso p.et{margin-bottom:.4rem}
+.cs-caso strong{color:var(--marino)}
+.cs-quien{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.5rem 0 1rem}
+.cs-quien__i{background:#fff;border-top:3px solid var(--marino);padding:1rem 1.1rem}
+.cs-quien__i h3{font-size:clamp(1.05rem,1.3vw,1.25rem);margin:0 0 .45rem}
+.cs-quien__q{font-family:Georgia,'Times New Roman',serif;font-size:1.03rem;line-height:1.35;color:var(--marino);margin:0 0 .55rem}
+.cs-quien__i p:last-child{margin:0;font-size:.92rem;color:var(--gris)}
+@media (max-width:900px){.pru4{grid-template-columns:1fr}.cs-quien{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cs-quien{grid-template-columns:1fr}}
+</style>
 <body>
 <header class="cab"><div class="cab__in">
   <div class="cab__marca"><img src="assets/10aldia-isotipo-corto-512.png" alt="" width="690" height="390"><span>10 al Día</span></div>
@@ -276,6 +294,19 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   <div class="paso rev"><div class="paso__c"><img src="assets/inmobiliarias/paso-1-telefono.jpg" alt="" width="1200" height="1800"></div><div class="paso__tx"><p class="paso__n">#1</p><h3>Hablo con quien ya ha decidido vender</h3><p>Gente que quiere vender su casa o ha pedido una valoración. No compro listas. Ni las quiero.</p></div></div>
   <div class="paso rev"><div class="paso__c"><img src="assets/inmobiliarias/paso-2-documentos.jpg" alt="" width="1200" height="800"></div><div class="paso__tx"><p class="paso__n">#2</p><h3>Cada visita queda registrada</h3><p>Nombre, teléfono, dirección y la hora que ha aceptado. Sin fila, no hay factura.</p><!-- aquí irá el vídeo --></div></div>
   <div class="paso rev"><div class="paso__c"><img src="assets/inmobiliarias/paso-3-llaves.jpg" alt="" width="1200" height="801"></div><div class="paso__tx"><p class="paso__n">#3</p><h3>Si no se sienta, no se cobra</h3><p>Solo pagas por el propietario que se sienta en tu despacho. Si no aparece, no pagas. Así de simple.</p></div></div>
+</div></section>
+
+<section class="seccion quien" id="quien"><div class="wrap">
+  <p class="et rev">Quién decide</p>
+  <h2 class="tit rev">En tu agencia no decides tú solo.</h2>
+  <p class="nota rev">La decisión se reparte entre cuatro personas. Esta es la respuesta de cada una.</p>
+  <div class="cs-quien rev">
+    <article class="cs-quien__i"><h3>Dueño de la agencia</h3><p class="cs-quien__q">«¿Cuánto cuesta probarlo?»</p><p>90 € por propietario sentado. Sin cuota de alta, sin permanencia y sin mínimos. Si no se sienta, no pagas.</p></article>
+    <article class="cs-quien__i"><h3>Comercial</h3><p class="cs-quien__q">«¿Vienen propietarios que ya hayan decidido vender?»</p><p>Gente que quiere vender su casa o ha pedido una valoración. No compro listas.</p></article>
+    <article class="cs-quien__i"><h3>Recepción</h3><p class="cs-quien__q">«¿Quién llama, quién confirma, quién apunta?»</p><p>Cada visita llega con nombre, teléfono, dirección y hora aceptada. Tú atiendes: el registro lo llevo yo.</p></article>
+    <article class="cs-quien__i"><h3>Administración</h3><p class="cs-quien__q">«¿Cómo se factura esto?»</p><p>Una línea por propietario sentado. Sin fila, no hay factura. El informe del día 7 es tuyo aunque no sigas.</p></article>
+  </div>
+  <p class="nota rev">Los siete días son para que lo vean los cuatro.</p>
 </div></section>
 
 <section class="seccion panel" id="panel"><div class="wrap">
@@ -340,14 +371,32 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   </div>
 </div></section>
 
+<section class="seccion prueba" id="prueba"><div class="wrap">
+  <p class="et rev">La prueba</p>
+  <h2 class="tit rev">Todavía no tenemos clientes que enseñarte.</h2>
+  <p class="nota rev">No te voy a vender humo: cuando llegue el primer propietario sentado, estará aquí, con su nombre. Mientras tanto, esto sí lo puedes comprobar hoy.</p>
+  <div class="pru4 rev">
+    <article class="pru4__i"><span class="pru4__n">01</span><h3>El panel</h3><p>Lo ves tú, sin preguntarme a mí: llegaron, se sentaron, no se sentaron. Cada visita con nombre, teléfono, dirección y hora aceptada.</p></article>
+    <article class="pru4__i"><span class="pru4__n">02</span><h3>El informe del día 7</h3><p>De dónde vienen, dónde se caen y cuántos se sentaron.</p></article>
+    <article class="pru4__i"><span class="pru4__n">03</span><h3>El precio, a la vista</h3><p>90 € por propietario sentado. Sin cuota, sin permanencia y sin mínimos. Sin pedir presupuesto.</p></article>
+    <article class="pru4__i"><span class="pru4__n">04</span><h3>El informe es tuyo</h3><p>Si lo dejas, te lo llevas. Pararlo sin explicaciones.</p></article>
+  </div>
+  <div class="cs-caso rev">
+    <p class="et">El primer caso</p>
+    <p><strong>Cuando haya un propietario sentado, le pediremos a la agencia un testimonio con nombre.</strong> Después del informe del día 7, una sola pregunta: «De 0 a 10, ¿recomendarías 10aldia a otra agencia inmobiliaria?». Con su respuesta —buena o mala— se publica. No inventamos testimonios ni compramos reseñas.</p>
+  </div>
+</div></section>
+
 <section class="seccion siete" id="siete"><div class="wrap">
   <p class="et rev">Los siete días</p>
   <h2 class="tit rev">Siete días para verlo con tus ojos.</h2>
+  <p class="nota rev">No hay que decidir hoy. Hay que decidir el día 7, con el informe delante: ese plazo es el que hace que la decisión no sea a ciegas.</p>
   <div class="siete__gr"><ul class="rev">
     <li><strong>El registro, línea a línea</strong>Contactos, respuestas, conversaciones, visitas concertadas y las que se presentan.</li>
     <li><strong>El informe el día 7</strong>De dónde vienen, dónde se caen y cuántos se sentaron.</li>
     <li><strong>Pararlo sin explicaciones</strong>El informe es tuyo aunque no sigas.</li>
   </ul></div>
+  <p class="nota rev">Los siete días son para que lo vean el dueño de la agencia, el comercial, recepción y administración.</p>
 </div></section>
 
 <section class="seccion faq" id="faq"><div class="wrap">
@@ -358,16 +407,18 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   <details><summary>¿Cuánto tardo en llegar a diez?</summary><p>Empezamos con tres. Diez en el tercer mes. Diez el primer lunes no lo prometemos.</p></details>
   <details><summary>¿Tengo que cambiar mi agenda?</summary><p>No. Trabajamos sobre la que ya tienes.</p></details>
   <details><summary>¿Trabajáis solo en Valencia?</summary><p>Empezamos en Valencia. Si estás fuera, escríbenos y lo miramos.</p></details>
+  <details><summary>¿Y si todavía no tienes ningún cliente?</summary><p>No te lo voy a tapar: todavía no tengo clientes que enseñarte. Puedes ver el panel, el informe del día 7 y el precio publicado. Cuando haya un propietario sentado, habrá un caso con nombre.</p></details>
 </div></section>
 
 <section class="seccion comentarios" id="comentarios"><div class="wrap">
   <p class="et rev">Comentarios</p>
-  <h2 class="tit rev">Lo que dicen quienes lo han probado.</h2>
+  <h2 class="tit rev">Todavía no hay comentarios. El primero tendrá nombre.</h2>
   <p class="nota rev">Publicamos los comentarios buenos y los malos. Si algo no funciona, queremos saberlo.</p>
+  <p class="nota rev">Cuando haya un propietario sentado, le pediremos a la agencia un testimonio con nombre y la encuesta NPS que va después del informe del día 7.</p>
   <div class="com__lista rev">
-    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
-    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
-    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer propietario sentado.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer propietario sentado.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer propietario sentado.</p></article>
   </div>
   <form class="com__form rev" action="mailto:hola@10aldia.com?subject=Comentario%20desde%20la%20web" method="post" enctype="text/plain">
     <label>Nombre<input type="text" name="nombre" required></label>

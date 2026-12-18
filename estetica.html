@@ -193,7 +193,26 @@ html:not(.js) .cuenta__cifras{display:none}
 a[href*="wa.me"]{display:inline-flex;align-items:center;gap:.55rem;background:#25D366 !important;color:#0B141A !important;text-decoration:none;padding:.7rem 1.1rem;border-radius:999px;font-weight:700;line-height:1;border:0;box-shadow:0 2px 0 rgba(11,20,26,.18)}
 a[href*="wa.me"]:hover{background:#1EBE5A !important}
 a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
-</style><style>.cab__inicio{color:var(--marino);text-decoration:none;font-weight:700}.cab__inicio:hover{text-decoration:underline}</style><style>.cab__inicio{color:var(--marino);text-decoration:none;font-weight:700}.cab__inicio:hover{text-decoration:underline}</style></head><body>
+</style><style>.cab__inicio{color:var(--marino);text-decoration:none;font-weight:700}.cab__inicio:hover{text-decoration:underline}</style><style>.cab__inicio{color:var(--marino);text-decoration:none;font-weight:700}.cab__inicio:hover{text-decoration:underline}</style>
+<style id="cs-prueba">
+.pru4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.8rem 0 2.2rem}
+.pru4__i{background:#fff;border-top:3px solid var(--oro);padding:1.05rem 1.15rem}
+.pru4__n{display:block;font-size:.68rem;letter-spacing:.16em;font-weight:700;color:var(--gris);margin:0 0 .3rem}
+.pru4__i h3{font-size:clamp(1.1rem,1.5vw,1.35rem);margin:0 0 .3rem}
+.pru4__i p{margin:0;color:var(--gris);font-size:.95rem}
+.cs-caso{border-left:4px solid var(--oro);padding:.15rem 0 .15rem 1.1rem;max-width:70ch;margin:0 0 2.5rem}
+.cs-caso p{margin:0;color:var(--gris)}
+.cs-caso p.et{margin-bottom:.4rem}
+.cs-caso strong{color:var(--marino)}
+.cs-quien{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.5rem 0 1rem}
+.cs-quien__i{background:#fff;border-top:3px solid var(--marino);padding:1rem 1.1rem}
+.cs-quien__i h3{font-size:clamp(1.05rem,1.3vw,1.25rem);margin:0 0 .45rem}
+.cs-quien__q{font-family:Georgia,'Times New Roman',serif;font-size:1.03rem;line-height:1.35;color:var(--marino);margin:0 0 .55rem}
+.cs-quien__i p:last-child{margin:0;font-size:.92rem;color:var(--gris)}
+@media (max-width:900px){.pru4{grid-template-columns:1fr}.cs-quien{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cs-quien{grid-template-columns:1fr}}
+</style>
+</head><body>
 <header class="cab"><div class="cab__in">
   <div class="cab__marca"><img src="assets/10aldia-isotipo-corto-512.png" alt="" width="690" height="390"><span>10 al Día</span></div>
   <div class="cab__der"><a class="cab__inicio" href="index.html">Inicio</a><span class="cab__precio">45 € por paciente</span><a class="wa" href="https://wa.me/34623934095?text=Hola%2C%20quiero%20que%20me%20traig%C3%A1is%20pacientes"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.22 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>Hablar por WhatsApp</a></div>
@@ -246,6 +265,19 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   <div class="paso rev"><div class="paso__c"><img src="assets/estetica/modelo2-manos.jpg" alt="" width=\"1536\" height=\"1024\" loading="lazy"></div><div class="paso__tx"><p class="paso__n">#3</p><h3>Solo pagas por quien se sienta</h3><p>La que no aparece, no se factura. La que se sienta, cuarenta y cinco euros.</p></div></div>
 </div></section>
 
+<section class="seccion quien" id="quien"><div class="wrap">
+  <p class="et rev">Quién decide</p>
+  <h2 class="tit rev">En tu clínica no decides tú solo.</h2>
+  <p class="nota rev">La decisión se reparte entre cuatro personas. Esta es la respuesta de cada una.</p>
+  <div class="cs-quien rev">
+    <article class="cs-quien__i"><h3>Propietario</h3><p class="cs-quien__q">«¿Cuánto cuesta probarlo?»</p><p>45 € por paciente sentado. Sin cuota de alta, sin permanencia y sin mínimos. Si no se sienta, no pagas.</p></article>
+    <article class="cs-quien__i"><h3>Esteticista</h3><p class="cs-quien__q">«¿Va a venir gente que quiera tratarse?»</p><p>Personas que ya han preguntado por un tratamiento. No compramos listas.</p></article>
+    <article class="cs-quien__i"><h3>Recepción</h3><p class="cs-quien__q">«¿Quién llama, quién confirma, quién apunta?»</p><p>Cada cita llega con nombre, teléfono y hora aceptada. Tú atiendes: el registro lo llevo yo.</p></article>
+    <article class="cs-quien__i"><h3>Administración</h3><p class="cs-quien__q">«¿Cómo se factura esto?»</p><p>Una línea por paciente sentado. Sin fila, no hay factura. El informe del día 7 es tuyo aunque no sigas.</p></article>
+  </div>
+  <p class="nota rev">Los siete días son para que lo vean los cuatro.</p>
+</div></section>
+
 <section class="seccion panel" id="panel"><div class="wrap">
   <p class="et rev">El panel</p>
   <h2 class="tit rev">Tú lo ves todo. Sin preguntarme a mí.</h2>
@@ -273,14 +305,32 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   </div>
 </div></section>
 
+<section class="seccion prueba" id="prueba"><div class="wrap">
+  <p class="et rev">La prueba</p>
+  <h2 class="tit rev">Todavía no tenemos clientes que enseñarte.</h2>
+  <p class="nota rev">No te voy a vender humo: cuando llegue el primer paciente sentado, estará aquí, con su nombre. Mientras tanto, esto sí lo puedes comprobar hoy.</p>
+  <div class="pru4 rev">
+    <article class="pru4__i"><span class="pru4__n">01</span><h3>El panel</h3><p>Lo ves tú, sin preguntarme a mí: llegaron, se sentaron, no se sentaron. Cada cita con nombre, teléfono, hora aceptada y de dónde vino.</p></article>
+    <article class="pru4__i"><span class="pru4__n">02</span><h3>El informe del día 7</h3><p>De dónde vienen, dónde se caen y cuántas se sentaron.</p></article>
+    <article class="pru4__i"><span class="pru4__n">03</span><h3>El precio, a la vista</h3><p>45 € por paciente sentado. Sin cuota de alta, sin permanencia y sin mínimos. Sin pedir presupuesto.</p></article>
+    <article class="pru4__i"><span class="pru4__n">04</span><h3>El informe es tuyo</h3><p>Si lo dejas, te lo llevas. Pararlo sin explicaciones.</p></article>
+  </div>
+  <div class="cs-caso rev">
+    <p class="et">El primer caso</p>
+    <p><strong>Cuando haya un paciente sentado, le pediremos a la clínica un testimonio con nombre.</strong> Después del informe del día 7, una sola pregunta: «De 0 a 10, ¿recomendarías 10aldia a otra clínica de estética?». Con su respuesta —buena o mala— se publica. No inventamos testimonios ni compramos reseñas.</p>
+  </div>
+</div></section>
+
 <section class="seccion siete" id="siete"><div class="wrap">
   <p class="et rev">Los siete días</p>
   <h2 class="tit rev">Siete días para verlo con tus ojos.</h2>
+  <p class="nota rev">No hay que decidir hoy. Hay que decidir el día 7, con el informe delante: ese plazo es el que hace que la decisión no sea a ciegas.</p>
   <div class="siete__gr"><ul class="rev">
     <li><strong>El registro, l&iacute;nea a l&iacute;nea</strong>Contactos, respuestas, conversaciones, citas y las que se presentan.</li>
     <li><strong>El informe el día 7</strong>De dónde vienen, dónde se caen y cuántas se sentaron.</li>
     <li><strong>Pararlo sin explicaciones</strong>El informe es tuyo aunque no sigas.</li>
   </ul><div class="siete__foto rev"><img src="assets/estetica/modelo2-perfil.jpg" alt="" width=\"1536\" height=\"1024\" loading="lazy"></div></div>
+  <p class="nota rev">Los siete días son para que lo vean el propietario, el esteticista, recepción y administración.</p>
 </div></section>
 
 <section class="seccion faq" id="faq"><div class="wrap">
@@ -289,17 +339,19 @@ a[href*="wa.me"] svg{width:1.2em;height:1.2em;fill:#0B141A;flex:0 0 auto}
   <details><summary>¿Qué pasa si un mes no viene nadie?</summary><p>No pagas. Solo se factura lo que se sienta.</p></details>
   <details><summary>¿Cuánto tardo en llegar a diez?</summary><p>Empezamos con tres. Diez en el tercer mes. Diez el primer lunes no lo prometemos.</p></details>
   <details><summary>¿Tengo que cambiar mi agenda?</summary><p>No. Trabajamos sobre la que ya tienes.</p></details>
+  <details><summary>¿Y si todavía no tienes ningún cliente?</summary><p>No te lo voy a tapar: todavía no tengo clientes que enseñarte. Puedes ver el panel, el informe del día 7 y el precio publicado. Cuando haya un paciente sentado, habrá un caso con nombre.</p></details>
 </div></section>
 
 
 <section class="seccion comentarios" id="comentarios"><div class="wrap">
   <p class="et rev">Comentarios</p>
-  <h2 class="tit rev">Lo que dicen quienes lo han probado.</h2>
+  <h2 class="tit rev">Todavía no hay comentarios. El primero tendrá nombre.</h2>
   <p class="nota rev">Publicamos los comentarios buenos y los malos. Si algo no funciona, queremos saberlo.</p>
+  <p class="nota rev">Cuando haya un paciente sentado, le pediremos a la clínica un testimonio con nombre y la encuesta NPS que va después del informe del día 7.</p>
   <div class="com__lista rev">
-    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
-    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
-    <article class="com"><p class="com__hueco">Pendiente del primer cliente.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer paciente sentado.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer paciente sentado.</p></article>
+    <article class="com"><p class="com__hueco">Pendiente del primer paciente sentado.</p></article>
   </div>
   <form class="com__form rev" action="/api/lead" method="post">
     <input type="hidden" name="tipo" value="estetica">

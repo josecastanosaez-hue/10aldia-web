@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>10 al D&iacute;a</title>
 <link rel="canonical" href="https://10aldia.com/">
-<meta name="description" content="10 al Día. Traemos pacientes nuevos a clínicas dentales y de estética, y propietarios que quieren vender a agencias inmobiliarias. Pagas por paciente sentado.">
+<meta name="description" content="10 al Día. Traemos pacientes nuevos a clínicas dentales, de estética y de cirugía estética, y propietarios que quieren vender a agencias inmobiliarias. Pagas por paciente sentado.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="10 al Día">
 <meta property="og:url" content="https://10aldia.com/">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/10aldia-isotipo-corto-180.png">
 <style>
 @font-face{font-family:DMSans;src:url(assets/fuentes/dm-sans-400.woff2) format('woff2');font-weight:100 1000;font-display:swap}
-:root{--marino:#123253;--rosa:#C86B85;--verde:#2E5D50;--hueso:#FAF8F4;--gris:#5F5F5F}
+:root{--marino:#123253;--rosa:#C86B85;--verde:#2E5D50;--vino:#7A2F45;--hueso:#FAF8F4;--gris:#5F5F5F}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--hueso);color:var(--marino);font-family:DMSans,Helvetica,Arial,sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(1.25rem,3vh,2.5rem) clamp(1.25rem,4vw,3rem)}
@@ -23,10 +23,11 @@ body{margin:0;background:var(--hueso);color:var(--marino);font-family:DMSans,Hel
 .intro__logo{width:min(360px,72%);height:auto;margin:0 auto}
 .intro__esl{font-family:Georgia,serif;font-size:clamp(1.1rem,2.2vw,1.5rem);margin:0;color:var(--marino)}
 .intro__que{margin:0 auto;max-width:46ch;font-size:clamp(.95rem,1.3vw,1.05rem);color:var(--gris)}
-.intro__botones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:.4rem}
+.intro__botones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.4rem}
 .intro__b{display:flex;align-items:center;justify-content:center;min-height:clamp(5rem,13vh,7rem);padding:1.2rem;border-radius:14px;color:#fff;text-decoration:none;font-weight:700;font-size:clamp(1.05rem,2vw,1.4rem)}
 .intro__b--dental{background:var(--marino)}
 .intro__b--estetica{background:var(--rosa)}
+.intro__b--cirugia{background:var(--vino)}
 .intro__b--inmobiliarias{background:var(--verde)}
 .intro__b:focus-visible{outline:3px solid #123253;outline-offset:3px}
 .intro__precio{margin:0;font-size:.9rem;color:var(--marino)}
@@ -40,14 +41,15 @@ body{margin:0;background:var(--hueso);color:var(--marino);font-family:DMSans,Hel
 <main class="intro">
   <img class="intro__logo" src="assets/10aldia-logo-1600.png" alt="10 al D&iacute;a" width="690" height="390">
   <p class="intro__esl">Pacientes sentados, no promesas.</p>
-  <p class="intro__que">Traemos pacientes nuevos a cl&iacute;nicas dentales y de est&eacute;tica, y propietarios que quieren vender a agencias inmobiliarias. Los sentamos en tu agenda.</p>
+  <p class="intro__que">Traemos pacientes nuevos a cl&iacute;nicas dentales, de est&eacute;tica y de cirug&iacute;a est&eacute;tica, y propietarios que quieren vender a agencias inmobiliarias. Los sentamos en tu agenda.</p>
   <h1 class="intro__que" style="font-size:clamp(1.05rem,1.8vw,1.35rem);color:#123253">&iquest;Qu&eacute; tipo de negocio tienes?</h1>
   <div class="intro__botones">
     <a class="intro__b intro__b--dental" href="dental.html">Cl&iacute;nica dental</a>
     <a class="intro__b intro__b--estetica" href="estetica.html">Cl&iacute;nica de est&eacute;tica</a>
+    <a class="intro__b intro__b--cirugia" href="cirugia-estetica.html">Cirug&iacute;a est&eacute;tica</a>
     <a class="intro__b intro__b--inmobiliarias" href="inmobiliarias.html">Agencia inmobiliaria</a>
   </div>
-  <p class="intro__precio">30 &euro; por paciente sentado en dental &middot; 45 &euro; en est&eacute;tica &middot; 90 &euro; por propietario sentado en inmobiliarias. Si no se sienta, no se paga.</p>
+  <p class="intro__precio">30 &euro; por paciente sentado en dental &middot; 45 &euro; en est&eacute;tica &middot; 150 &euro; en cirug&iacute;a est&eacute;tica &middot; 90 &euro; por propietario sentado en inmobiliarias. Si no se sienta, no se paga.</p>
   <p class="intro__cuenta">Hasta el 10 de enero: <b id="d">&mdash;</b> d&iacute;as, <b id="h">&mdash;</b> h, <b id="m">&mdash;</b> min.</p>
 </main>
 <p class="pie"><a href="https://10aldia.com/">10aldia.com</a> &middot; Valencia &middot; <a href="mailto:hola@10aldia.com">hola@10aldia.com</a> &middot; contestamos el mismo d&iacute;a</p>

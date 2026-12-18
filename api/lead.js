@@ -159,8 +159,10 @@ module.exports = async function handler(req, res) {
   if (!cfg) return res.status(503).json({ ok: false, error: "El correo no está configurado." });
 
   const etiquetas = { dental: "Clínica dental", estetica: "Clínica de estética", inmobiliarias: "Agencia inmobiliaria",
+    "cirugia-estetica": "Clínica de cirugía estética",
     "demanda-estetica": "PACIENTE · estética (simulación gratis)",
     "demanda-dental": "PACIENTE · dental (segunda opinión)",
+    "demanda-cirugia-estetica": "PACIENTE · cirugía estética (valoración gratis)",
     "demanda-inmobiliarias": "PROPIETARIO · inmobiliarias (valoración gratis)" };
   const tipoTxt = etiquetas[tipo] || tipo;
 

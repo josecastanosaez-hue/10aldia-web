@@ -1,6 +1,6 @@
 (function () {
   // Pega aquí el Measurement ID de GA4 (G-XXXXXXXXXX). Vacío = solo medición propia.
-  var GA4 = "";
+  var GA4 = "G-47BRTVVZGY";
   var ENDPOINT = "https://automatizaciones-10aldia.vercel.app/api/evento";
   var KEY = "10aldia_atribucion";
   var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];

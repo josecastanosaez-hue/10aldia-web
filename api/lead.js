@@ -150,6 +150,8 @@ module.exports = async function handler(req, res) {
   const telefono = limpiar(b.telefono, 30);
   const clinica = limpiar(b.clinica || b.agencia, 120);
   const comentario = limpiar(b.comentario, 2000);
+  const ciudad = limpiar(b.ciudad, 80);
+  const zona = limpiar(b.zona, 80);
   const tipo = limpiar(b.tipo, 30) || "web";
 
   if (nombre.length < 2) return res.status(400).json({ ok: false, error: "Falta el nombre." });
@@ -173,6 +175,8 @@ module.exports = async function handler(req, res) {
     `Nombre:    ${nombre}`,
     clinica ? `Negocio:   ${clinica}` : "",
     telefono ? `Teléfono:  ${telefono}` : "",
+    ciudad ? `Ciudad:    ${ciudad}` : "",
+    zona ? `Zona:      ${zona}` : "",
     "",
     "Comentario:",
     comentario || "(no ha escrito nada)",
@@ -186,7 +190,7 @@ module.exports = async function handler(req, res) {
       const rc = await fetch("https://nemesiis.com/api/lead10", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-lead-token": process.env.LEAD10_TOKEN },
-        body: JSON.stringify({ nombre, negocio: clinica, telefono, comentario, tipo }),
+        body: JSON.stringify({ nombre, negocio: clinica, telefono, comentario, tipo, ciudad, zona }),
         signal: AbortSignal.timeout(6000),
       });
       if (!rc.ok) console.error("[10aldia crm]", rc.status);

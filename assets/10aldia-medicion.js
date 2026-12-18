@@ -27,8 +27,9 @@
       var body = Object.assign({ evento: evento, pagina: limpio(location.pathname.split("/").pop() || "index.html", 80), ts: new Date().toISOString(), vid: vid }, atr, extra || {});
       var json = JSON.stringify(body);
       if (typeof gtagEvento === "function") gtagEvento(evento);
-      if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([json], { type: "application/json" }));
-      else fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: json, keepalive: true }).catch(function () {});
+      fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: json, keepalive: true }).catch(function () {
+        try { if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, json); } catch (e) {}
+      });
     } catch (e) {}
   }
   if (GA4) {

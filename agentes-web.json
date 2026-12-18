@@ -1,0 +1,171 @@
+{
+  "schema": "10aldia-web-map/1",
+  "site": "https://10aldia.com",
+  "updated": "2026-12-18",
+  "descripcion": "Mapa de secciones para automatizaciones de captación B2B y B2C de 10aldia.com.",
+  "lead_endpoint": {
+    "url": "https://10aldia.com/api/lead",
+    "metodo": "POST",
+    "content_type": "application/json",
+    "campos": {
+      "tipo": "obligatorio; usar el tipo_lead de la sección",
+      "nombre": "obligatorio (mínimo 2 caracteres)",
+      "telefono": "recomendado; obligatorio si no hay comentario",
+      "clinica": "nombre de la clínica o agencia (opcional; también se acepta 'agencia')",
+      "comentario": "opcional; obligatorio si no hay teléfono",
+      "_hp": "honeypot; siempre vacío"
+    },
+    "respuesta_ok": {
+      "ok": true
+    }
+  },
+  "secciones": [
+    {
+      "id": "dental",
+      "audiencia": "B2B",
+      "negocio": "Clínica dental",
+      "url": "https://10aldia.com/dental.html",
+      "tipo_lead": "dental",
+      "titular": "Diez pacientes al día en tu sillón.",
+      "precio": "30 € por paciente sentado",
+      "anclas_clave": [
+        "#quien",
+        "#prueba",
+        "#precio"
+      ],
+      "anclas": [
+        "#problema",
+        "#como",
+        "#quien",
+        "#panel",
+        "#video",
+        "#prueba",
+        "#riesgo",
+        "#precio",
+        "#preguntas",
+        "#cta"
+      ]
+    },
+    {
+      "id": "estetica",
+      "audiencia": "B2B",
+      "negocio": "Clínica de estética",
+      "url": "https://10aldia.com/estetica.html",
+      "tipo_lead": "estetica",
+      "titular": "Tu agenda, llena. Y tú, en casa a las ocho.",
+      "precio": "45 € por paciente sentado",
+      "anclas_clave": [
+        "#quien",
+        "#prueba",
+        "#siete",
+        "#precio"
+      ],
+      "anclas": [
+        "#problema",
+        "#pasos",
+        "#quien",
+        "#panel",
+        "#video",
+        "#precio",
+        "#prueba",
+        "#siete",
+        "#faq",
+        "#comentarios"
+      ]
+    },
+    {
+      "id": "cirugia-estetica",
+      "audiencia": "B2B",
+      "negocio": "Clínica de cirugía estética",
+      "url": "https://10aldia.com/cirugia-estetica.html",
+      "tipo_lead": "cirugia-estetica",
+      "titular": "Diez pacientes al día, sentados en tu consulta.",
+      "precio": "150 € por paciente sentado",
+      "anclas_clave": [
+        "#quien",
+        "#prueba",
+        "#siete",
+        "#precio"
+      ],
+      "anclas": [
+        "#problema",
+        "#pasos",
+        "#quien",
+        "#panel",
+        "#video",
+        "#cuenta-mes",
+        "#precio",
+        "#objecion",
+        "#prueba",
+        "#siete",
+        "#faq",
+        "#comentarios"
+      ]
+    },
+    {
+      "id": "inmobiliarias",
+      "audiencia": "B2B",
+      "negocio": "Agencia inmobiliaria",
+      "url": "https://10aldia.com/inmobiliarias.html",
+      "tipo_lead": "inmobiliarias",
+      "titular": "Diez propietarios al día, sentados en tu mesa.",
+      "precio": "90 € por propietario sentado",
+      "anclas_clave": [
+        "#quien",
+        "#prueba",
+        "#siete",
+        "#precio"
+      ],
+      "anclas": [
+        "#problema",
+        "#como",
+        "#quien",
+        "#panel",
+        "#video",
+        "#cuenta-mes",
+        "#precio",
+        "#objecion",
+        "#prueba",
+        "#siete",
+        "#faq",
+        "#comentarios"
+      ]
+    },
+    {
+      "id": "demanda-dental",
+      "audiencia": "B2C",
+      "negocio": "Paciente · dental",
+      "url": "https://10aldia.com/dental-paciente.html",
+      "tipo_lead": "demanda-dental",
+      "titular": "¿Dudas con el presupuesto de tu dentista? Pide una segunda opinión gratis.",
+      "oferta": "Segunda opinión gratis · dental"
+    },
+    {
+      "id": "demanda-estetica",
+      "audiencia": "B2C",
+      "negocio": "Paciente · estética",
+      "url": "https://10aldia.com/estetica-paciente.html",
+      "tipo_lead": "demanda-estetica",
+      "titular": "Mira cómo te quedaría. Gratis.",
+      "oferta": "Simulación gratis · estética"
+    },
+    {
+      "id": "demanda-cirugia-estetica",
+      "audiencia": "B2C",
+      "negocio": "Paciente · cirugía estética",
+      "url": "https://10aldia.com/cirugia-estetica-paciente.html",
+      "tipo_lead": "demanda-cirugia-estetica",
+      "titular": "¿Te lo estás pensando? Pide tu valoración gratis.",
+      "oferta": "Valoración gratis · cirugía estética"
+    },
+    {
+      "id": "demanda-inmobiliarias",
+      "audiencia": "B2C",
+      "negocio": "Propietario · inmobiliarias",
+      "url": "https://10aldia.com/inmobiliarias-propietario.html",
+      "tipo_lead": "demanda-inmobiliarias",
+      "titular": "¿Cuánto vale tu piso? Te lo decimos gratis en 24 h.",
+      "oferta": "Valoración gratis · inmobiliarias"
+    }
+  ]
+}

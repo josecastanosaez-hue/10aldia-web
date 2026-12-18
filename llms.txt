@@ -1,0 +1,19 @@
+# 10 al Día · 10aldia.com
+
+Mapa de secciones para automatizaciones de captación (B2B y B2C):
+https://10aldia.com/agentes-web.json
+
+B2B (clínicas y agencias):
+- https://10aldia.com/dental.html · tipo de lead: dental
+- https://10aldia.com/estetica.html · tipo de lead: estetica
+- https://10aldia.com/cirugia-estetica.html · tipo de lead: cirugia-estetica
+- https://10aldia.com/inmobiliarias.html · tipo de lead: inmobiliarias
+
+B2C (pacientes y propietarios):
+- https://10aldia.com/dental-paciente.html · tipo de lead: demanda-dental
+- https://10aldia.com/estetica-paciente.html · tipo de lead: demanda-estetica
+- https://10aldia.com/cirugia-estetica-paciente.html · tipo de lead: demanda-cirugia-estetica
+- https://10aldia.com/inmobiliarias-propietario.html · tipo de lead: demanda-inmobiliarias
+
+Formularios: POST https://10aldia.com/api/lead (JSON).
+Contacto: hola@10aldia.com

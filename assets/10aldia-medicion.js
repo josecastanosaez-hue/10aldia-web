@@ -1,4 +1,6 @@
 (function () {
+  // Pega aquí el Measurement ID de GA4 (G-XXXXXXXXXX). Vacío = solo medición propia.
+  var GA4 = "";
   var ENDPOINT = "https://automatizaciones-10aldia.vercel.app/api/evento";
   var KEY = "10aldia_atribucion";
   var keys = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
@@ -24,10 +26,16 @@
     try {
       var body = Object.assign({ evento: evento, pagina: limpio(location.pathname.split("/").pop() || "index.html", 80), ts: new Date().toISOString(), vid: vid }, atr, extra || {});
       var json = JSON.stringify(body);
+      if (typeof gtagEvento === "function") gtagEvento(evento);
       if (navigator.sendBeacon) navigator.sendBeacon(ENDPOINT, new Blob([json], { type: "application/json" }));
       else fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: json, keepalive: true }).catch(function () {});
     } catch (e) {}
   }
+  if (GA4) {
+    var gs = document.createElement("script"); gs.async = true; gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4); document.head.appendChild(gs);
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); }; window.gtag("js", new Date()); window.gtag("config", GA4, { send_page_view: false });
+  }
+  function gtagEvento(evento) { if (GA4 && typeof window.gtag === "function") window.gtag("event", evento, { page_location: location.href, page_title: document.title }); }
   window.ten10Evento = enviar;
   enviar("page_view");
   document.addEventListener("click", function (e) {

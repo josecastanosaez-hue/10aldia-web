@@ -1,0 +1,78 @@
+{
+  "rewrites": [
+    {
+      "source": "/panel",
+      "destination": "https://nemesiis.com/panel"
+    },
+    {
+      "source": "/panel/relacion",
+      "destination": "https://nemesiis.com/panel/relacion"
+    },
+    {
+      "source": "/panel10",
+      "destination": "https://nemesiis.com/panel"
+    },
+    {
+      "source": "/panel10-relacional",
+      "destination": "https://nemesiis.com/panel/relacion"
+    },
+    {
+      "source": "/api/panel/login",
+      "destination": "https://nemesiis.com/api/panel/login"
+    },
+    {
+      "source": "/api/panel10/:path*",
+      "destination": "https://nemesiis.com/api/panel10/:path*"
+    },
+    {
+      "source": "/_next/:path*",
+      "destination": "https://nemesiis.com/_next/:path*"
+    },
+    {
+      "source": "/10aldia/:path*",
+      "destination": "https://nemesiis.com/10aldia/:path*"
+    },
+    {
+      "source": "/_vercel/insights/:path*",
+      "destination": "https://nemesiis.com/_vercel/insights/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/panel",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/panel/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/panel10",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/panel10-relacional",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

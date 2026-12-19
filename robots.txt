@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /panel
 
 Sitemap: https://10aldia.com/sitemap.xml

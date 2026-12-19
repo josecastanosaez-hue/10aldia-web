@@ -25,8 +25,8 @@
         var j = await r.json().catch(function () { return {}; });
         if (!r.ok || !j.ok) throw new Error(j.error || 'No se pudo enviar.');
         var nombre = (payload.nombre || '').split(' ')[0];
-        f.innerHTML = '<p style="font-weight:700;font-size:1.05rem;margin:0 0 .4rem">Hecho' + (nombre ? ', ' + nombre : '') + '. Te llamo hoy.</p>' +
-          '<p style="margin:0">Si tienes prisa, escribe a <a href="mailto:hola@10aldia.com">hola@10aldia.com</a>.</p>';
+        f.innerHTML = '<p style="font-weight:700;font-size:1.05rem;margin:0 0 .4rem">Hecho' + (nombre ? ', ' + nombre : '') + '. Te escribimos hoy por WhatsApp.</p>' +
+          '<p style="margin:0">Si tienes prisa, escríbenos al <a href="https://wa.me/34623934095">WhatsApp 623 93 40 95</a> o a <a href="mailto:hola@10aldia.com">hola@10aldia.com</a>.</p>';
       } catch (err) {
         if (msg) { msg.style.display = 'block'; msg.textContent = (err.message || 'Error') + ' Escríbenos a hola@10aldia.com.'; }
         if (btn) { btn.disabled = false; btn.innerHTML = original; }

@@ -88,6 +88,7 @@ function construirMensaje(cfg, asuntoTexto, cuerpo) {
   return [
     `From: ${cabeceraSegura(cfg.from)}`,
     `To: ${cabeceraSegura(cfg.to)}`,
+    "Reply-To: hola@10aldia.com",
     `Subject: ${asunto(asuntoTexto)}`,
     `Date: ${new Date().toUTCString()}`,
     "MIME-Version: 1.0",
@@ -193,6 +194,8 @@ module.exports = async function handler(req, res) {
     comentario || "(no ha escrito nada)",
     "",
     `Fecha: ${new Date().toLocaleString("es-ES", { timeZone: "Europe/Madrid" })}`,
+    "",
+    "10 al Día · hola@10aldia.com · WhatsApp 623 93 40 95",
   ].filter(Boolean).join("\n");
 
   // 1) guardar en el CRM (best effort: si falla, el correo sale igual)

@@ -17,3 +17,6 @@ B2C (pacientes y propietarios):
 
 Formularios: POST https://10aldia.com/api/lead (JSON).
 Contacto: hola@10aldia.com
+
+Asistente IA de la web: burbuja «¿Dudas? Pregúntame» en todas las páginas.
+Contacto: hola@10aldia.com · WhatsApp 623 93 40 95

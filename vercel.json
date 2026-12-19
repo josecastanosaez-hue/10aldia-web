@@ -25,6 +25,10 @@
       "destination": "https://nemesiis.com/api/panel10/:path*"
     },
     {
+      "source": "/api/10aldia/chat",
+      "destination": "https://nemesiis.com/api/public/10aldia/chat"
+    },
+    {
       "source": "/_next/:path*",
       "destination": "https://nemesiis.com/_next/:path*"
     },

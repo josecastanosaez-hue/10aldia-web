@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel de piloto · 10 al Día</title>
+<link rel="canonical" href="https://10aldia.com/piloto.html">
+<meta name="description" content="El panel del piloto de 10 al Día: origen, confirmación, llegada y coste por sentada, por silla ocupada y por encargo. Más los pilotos dental de 20 pacientes y de dos zonas inmobiliarias.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/10aldia-isotipo-corto-32.png">
+<link rel="stylesheet" href="assets/10aldia-recomendaciones.css">
+</head>
+<body class="rp">
+<header class="top"><div class="wrap"><a href="index.html"><img src="assets/10aldia-isotipo-corto-32.png" alt="">10 al Día</a><span><a href="dental.html">Dental</a> · <a href="estetica.html">Estética</a> · <a href="cirugia-estetica.html">Cirugía</a> · <a href="inmobiliarias.html">Inmobiliarias</a> · <a href="contrato.html">Contrato</a></span></div></header>
+<main><div class="wrap">
+  <p class="et">Piloto · lo que ves antes de decidir</p>
+  <h1>El panel del piloto.</h1>
+  <p class="lead">Cada persona con su origen, si confirmó, si llegó y cuánto costó. Acceso de solo lectura y exportación en CSV. Es lo que ves el día 7, con tus propios números.</p>
+  <div class="acciones"><a class="btn" href="#panel">Ver el panel</a><a class="btn ghost" href="#dental">Piloto dental · 20</a><a class="btn ghost" href="#inmobiliarias">Piloto inmobiliario · 2 zonas</a><a class="btn ghost" href="#cirugia">Confirmación cirugía</a></div>
+  <p class="nota">Los datos del panel son un <strong>ejemplo inventado</strong> para enseñar el formato. Todavía no hay clientes reales ni resultados que enseñar. Cuando los haya, estarán aquí con su nombre.</p>
+
+  <section class="seccion" id="panel">
+    <p class="et">El panel</p>
+    <h2>Cinco columnas que lo dicen todo.</h2>
+    <p class="lead">Origen · confirmación · llegada · coste por sentada · coste por silla ocupada (o por encargo en inmobiliarias). Sin editar: acceso de solo lectura. El botón de CSV te lo llevas a tu CRM o a tu Excel.</p>
+    <div class="bloque">
+      <div class="acciones">
+        <label for="sectorPanel" style="margin:0">Sector</label>
+        <select id="sectorPanel" style="width:auto">
+          <option value="dental">Dental · 30 €</option>
+          <option value="estetica">Estética · 45 €</option>
+          <option value="cirugia-estetica">Cirugía estética · 150 €</option>
+          <option value="inmobiliarias">Inmobiliarias · 90 €</option>
+        </select>
+        <button class="btn" id="bajarCsv" type="button">Exportar CSV</button>
+        <span class="tag">Solo lectura</span>
+      </div>
+      <p class="muestra" id="avisoPanel">EJEMPLO · datos inventados para enseñar el panel. No son clientes reales.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="mobile-wrap"><table aria-label="Panel de piloto de ejemplo"><thead><tr>
+        <th>Caso</th><th>Fecha</th><th>Origen</th><th>Confirmó</th><th>Hora aceptada</th><th>Llegó</th><th class="num">Horas de silla</th><th class="num">Encargo 30 d</th><th class="num">Coste</th>
+      </tr></thead><tbody id="tablaPanel"></tbody></table></div>
+      <p class="rec-mini">Columnas del CSV: caso, fecha, origen, confirmo, hora_aceptada, llego, horas_silla, encargo_30d, coste. Importable a tu CRM.</p>
+      <p class="nota">En el piloto real, <strong>el acceso es un enlace privado de solo lectura</strong> para la Cliente. No hay botones de editar ni de borrar. La exportación CSV trae exactamente las mismas filas.</p>
+    </div>
+  </section>
+
+  <section class="seccion" id="dental">
+    <p class="et">Piloto dental</p>
+    <h2>20 pacientes. Medidos por silla ocupada.</h2>
+    <p class="lead">Veinte personas sentadas en una clínica dental. Cada semana: cuántas llegaron, cuántas no, cuánto costaron y <strong>cuánto te cuesta una hora de sillón ocupada</strong>. Comparado con tu margen, decide la clínica. No una promesa.</p>
+    <div class="dos">
+      <div class="bloque">
+        <h3>La cuenta, con tus números</h3>
+        <div class="campos">
+          <div><label for="calcSentadas">Sentadas del piloto</label><input id="calcSentadas" type="number" min="1" max="200" value="20"></div>
+          <div><label for="calcPrecio">Precio por sentada (€)</label><input id="calcPrecio" type="number" min="0" step="1" value="30"></div>
+          <div><label for="calcHoras">Horas de sillón que ocupan</label><input id="calcHoras" type="number" min="0" step="0.5" value="10"></div>
+          <div><label for="calcMargen">Ingreso medio por hora de sillón (€)</label><input id="calcMargen" type="number" min="0" step="1" value="120"></div>
+        </div>
+        <div class="kpis" id="calcKpis"></div>
+        <p class="nota">Coste por silla ocupada = lo facturado por las sentadas ÷ horas de sillón ocupadas. Compáralo con el ingreso medio por hora de sillón de tu clínica. Si cabe, sigue. Si no, lo dices el día 7.</p>
+      </div>
+      <div class="bloque">
+        <h3>El informe semanal</h3>
+        <table><thead><tr><th>Semana</th><th class="num">Sentadas</th><th class="num">No-show</th><th class="num">Horas silla</th><th class="num">Coste / silla</th><th class="num">Margen</th></tr></thead>
+        <tbody><tr><td>S1</td><td class="num">5</td><td class="num">2</td><td class="num">2,5</td><td class="num">60 €</td><td class="num">+ 240 €</td></tr>
+        <tr><td>S2</td><td class="num">6</td><td class="num">1</td><td class="num">3</td><td class="num">60 €</td><td class="num">+ 300 €</td></tr>
+        <tr><td>S3</td><td class="num">5</td><td class="num">2</td><td class="num">2,5</td><td class="num">60 €</td><td class="num">+ 240 €</td></tr>
+        <tr><td>S4</td><td class="num">4</td><td class="num">1</td><td class="num">2</td><td class="num">60 €</td><td class="num">+ 180 €</td></tr></tbody></table>
+        <p class="muestra">Ejemplo con datos inventados. El informe real sale con tus numeros.</p>
+        <p class="nota">Se publica cada lunes en el panel. Una sola cifra decide: coste por hora de sillón ocupada frente a tu margen.</p>
+      </div>
+    </div>
+    <div class="acciones"><a class="btn" href="https://wa.me/34623934095?text=Quiero%20el%20piloto%20dental%20de%2020%20pacientes">Quiero el piloto de 20 →</a><a class="rec-link" href="dental.html">Volver a la clínica dental →</a></div>
+  </section>
+
+  <section class="seccion" id="inmobiliarias">
+    <p class="et">Piloto inmobiliario</p>
+    <h2>Dos zonas. Cinco casos anonimizados.</h2>
+    <p class="lead">Una zona de mercado normal y otra de costa con alquileres y extranjeros. Mismos criterios en las dos. El día 7 ves la <strong>muestra anonimizada de los cinco primeros casos</strong> y el <strong>% de no-shows por oficina</strong>.</p>
+    <div class="bloque">
+      <h3>Muestra anonimizada · cinco primeros casos</h3>
+      <div class="mobile-wrap"><table aria-label="Muestra anonimizada de ejemplo"><thead><tr><th>Caso</th><th>Zona</th><th>Origen</th><th>Confirmó</th><th>Llegó</th><th>Encargo a 30 días</th></tr></thead>
+      <tbody><tr><td>C-01</td><td>A · normal</td><td>Valoración gratis</td><td>Sí</td><td>Sí</td><td>Sí</td></tr><tr><td>C-02</td><td>A · normal</td><td>Anuncio</td><td>Sí</td><td>No</td><td>—</td></tr><tr><td>C-03</td><td>B · costa</td><td>Valoración gratis</td><td>Sí</td><td>Sí</td><td>No</td></tr><tr><td>C-04</td><td>B · costa</td><td>Anuncio</td><td>No</td><td>—</td><td>—</td></tr><tr><td>C-05</td><td>B · costa</td><td>Valoración gratis</td><td>Sí</td><td>Sí</td><td>Sí</td></tr></tbody></table></div>
+      <p class="muestra">Ejemplo de formato con datos inventados. No hay casos reales todavía.</p>
+      <div class="dos">
+        <div><h3>% de no-show por oficina</h3><p style="font-family:Georgia,serif;font-size:2.1rem;margin:.3rem 0 0">Oficina A · 25 %<br>Oficina B · 33 %</p><p class="nota">Ejemplo inventado. Se calcula: citas con hora aceptada que no llegan ÷ citas con hora aceptada.</p></div>
+        <div><h3>Qué mide el piloto</h3><ul><li>Citas · confirmadas · llegadas.</li><li>% de no-shows por oficina.</li><li>% de encargos firmados a 30 días.</li><li>Coste por propietario sentado y coste por encargo.</li></ul></div>
+      </div>
+    </div>
+    <div class="acciones"><a class="btn" href="https://wa.me/34623934095?text=Quiero%20el%20piloto%20inmobiliario%20de%20dos%20zonas">Quiero el piloto de dos zonas →</a><a class="rec-link" href="inmobiliarias.html">Volver a inmobiliarias →</a></div>
+  </section>
+
+  <section class="seccion" id="cirugia">
+    <p class="et">Cirugía estética</p>
+    <h2>Que lo confirme el paciente. Dos veces.</h2>
+    <p class="lead">En cirugía estética no se pasa el caso a la clínica hasta que la persona confirma ella misma su teléfono, su peso y el motivo de la consulta. Recibe un correo para pulsar «Confirmo». Si no pulsa, no se pasa. Si quiere darse de baja, pulsa «Baja».</p>
+    <div class="rec-grid">
+      <div class="rec-card"><span class="rec-num">01</span><h3>Rellena</h3><p>Teléfono, email, peso aproximado y motivo. Acepta el consentimiento.</p></div>
+      <div class="rec-card"><span class="rec-num">02</span><h3>Confirma en pantalla</h3><p>Repite sus datos. No se envía nada si no los confirma él.</p></div>
+      <div class="rec-card"><span class="rec-num">03</span><h3>Pulsa el correo</h3><p>Doble opt-in: hasta que no abre el enlace de su correo, el caso no llega a la clínica. Hay enlace de baja en cada email.</p></div>
+    </div>
+    <div class="acciones"><a class="btn" href="cirugia-estetica-paciente.html">Ver el formulario de cirugía estética →</a></div>
+    <p class="nota">Dato de salud: el peso y el motivo solo se usan para pasárselos a la clínica que el paciente elige. Puede pedir la baja en cualquier momento.</p>
+  </section>
+
+  <p class="nota">¿Te falta algo? <a href="contrato.html">Contrato tipo de una página (PDF)</a> · <a href="visitapresencial.html">Visita presencial en Lugo y Cáceres</a> · <a href="mailto:hola@10aldia.com">hola@10aldia.com</a>.</p>
+</div></main>
+<footer class="pie"><div class="wrap">10 al Día · Toda España · <a href="mailto:hola@10aldia.com">hola@10aldia.com</a> · <a href="https://wa.me/34623934095">WhatsApp 623 93 40 95</a> · <a href="index.html">10aldia.com</a></div></footer>
+<script src="assets/10aldia-piloto.js" defer></script>
+</body></html>

@@ -83,11 +83,11 @@ function cabeceraSegura(v) {
 function asunto(texto) {
   return `=?UTF-8?B?${Buffer.from(texto, "utf8").toString("base64")}?=`;
 }
-function construirMensaje(cfg, asuntoTexto, cuerpo) {
+function construirMensaje(cfg, asuntoTexto, cuerpo, para) {
   const b64 = Buffer.from(cuerpo, "utf8").toString("base64").replace(/(.{76})/g, "$1\r\n");
   return [
     `From: ${cabeceraSegura(cfg.from)}`,
-    `To: ${cabeceraSegura(cfg.to)}`,
+    `To: ${cabeceraSegura(para || cfg.to)}`,
     "Reply-To: hola@10aldia.com",
     `Subject: ${asunto(asuntoTexto)}`,
     `Date: ${new Date().toUTCString()}`,
@@ -100,7 +100,7 @@ function construirMensaje(cfg, asuntoTexto, cuerpo) {
   ].join("\r\n");
 }
 
-async function enviarCorreo(cfg, asuntoTexto, cuerpo) {
+async function enviarCorreo(cfg, asuntoTexto, cuerpo, para) {
   const socket = tls.connect({ host: cfg.host, port: cfg.port, servername: cfg.host });
   await new Promise((resolver, rechazar) => {
     const t = setTimeout(() => rechazar(new Error("conexión SMTP agotada")), 12000);
@@ -117,9 +117,9 @@ async function enviarCorreo(cfg, asuntoTexto, cuerpo) {
     await d.orden(Buffer.from(cfg.user, "utf8").toString("base64"), [334]);
     await d.orden(Buffer.from(cfg.pass, "utf8").toString("base64"), [235]);
     await d.orden(`MAIL FROM:<${cabeceraSegura(cfg.from)}>`, [250]);
-    await d.orden(`RCPT TO:<${cabeceraSegura(cfg.to)}>`, [250, 251]);
+    await d.orden(`RCPT TO:<${cabeceraSegura(para || cfg.to)}>`, [250, 251]);
     await d.orden("DATA", [354]);
-    const mensaje = construirMensaje(cfg, asuntoTexto, cuerpo);
+    const mensaje = construirMensaje(cfg, asuntoTexto, cuerpo, para);
     await d.orden(mensaje + ".", [250], 20000);
     socket.write("QUIT\r\n");
   } finally {
@@ -151,6 +151,10 @@ module.exports = async function handler(req, res) {
   const telefono = limpiar(b.telefono, 30);
   const clinica = limpiar(b.clinica || b.agencia, 120);
   const comentario = limpiar(b.comentario, 2000);
+  const email = limpiar(b.email, 120);
+  const peso = limpiar(b.peso, 12);
+  const motivo = limpiar(b.motivo || b.comentario, 500);
+  const dobleOptin = b.doble_optin === "1" || b.doble_optin === true;
   const ciudad = limpiar(b.ciudad, 80);
   const provincia = limpiar(b.provincia, 80);
   const barrio = limpiar(b.barrio || b.zona, 80);
@@ -185,6 +189,9 @@ module.exports = async function handler(req, res) {
     `Nombre:    ${nombre}`,
     clinica ? `Negocio:   ${clinica}` : "",
     telefono ? `Teléfono:  ${telefono}` : "",
+    email ? `Email:     ${email}` : "",
+    peso ? `Peso:      ${peso} kg` : "",
+    dobleOptin ? "Doble opt-in: sí (pendiente de confirmar en su correo)" : "",
     ciudad ? `Ciudad:    ${ciudad}` : "",
     provincia ? `Provincia: ${provincia}` : "",
     barrio ? `Barrio:    ${barrio}` : "",
@@ -220,5 +227,44 @@ module.exports = async function handler(req, res) {
     console.error("[10aldia lead]", e && e.message);
     return res.status(502).json({ ok: false, error: "No se pudo enviar. Llama o escribe por WhatsApp." });
   }
+  // 3) doble opt-in (solo el formulario de cirugía estética que lo pide)
+  if (tipo === "demanda-cirugia-estetica" && dobleOptin) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ ok: false, error: "Falta un email válido para confirmar tu solicitud." });
+    }
+    try {
+      const { crearToken } = require("./_confirmacion");
+      const token = crearToken({ e: email, n: nombre, t: telefono, p: peso, m: motivo, c: ciudad, pr: provincia });
+      const host = String((req.headers && req.headers.host) || "").replace(/[^a-z0-9.:-]/gi, "");
+      const base = host.startsWith("localhost") ? "http://" + host : "https://10aldia.com";
+      const link = base + "/api/confirmar?token=" + encodeURIComponent(token);
+      const linkBaja = base + "/api/baja?token=" + encodeURIComponent(token);
+      const correo = [
+        "Hola, " + nombre + ":",
+        "",
+        "Recibimos tu solicitud de valoración gratuita de cirugía estética. Para pasarla a una clínica de tu zona, confirma que estos datos son tuyos:",
+        "",
+        "Teléfono: " + telefono,
+        "Peso aproximado: " + peso + " kg",
+        "Motivo: " + (motivo || comentario),
+        "",
+        "Confirma aquí (el enlace caduca en 48 horas): " + link,
+        "",
+        "Si no has pedido esto, ignora este correo y no pasa nada.",
+        "",
+        "Para darte de baja: " + linkBaja,
+        "",
+        "10 al Día · hola@10aldia.com · WhatsApp 623 93 40 95",
+      ].join("\n");
+      await enviarCorreo(cfg, "Confirma tu solicitud de valoración · 10 al Día", correo, email);
+      return res.status(200).json({ ok: true, doble_optin: true });
+    } catch (e) {
+      console.error("[10aldia doble optin]", e && e.message);
+      return res.status(200).json({ ok: true, doble_optin: false });
+    }
+  }
   return res.status(200).json({ ok: true });
 };
+
+module.exports.config = config;
+module.exports.enviarCorreo = enviarCorreo;

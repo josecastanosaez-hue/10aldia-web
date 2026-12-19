@@ -34,6 +34,14 @@ footer{border-top:1px solid var(--linea);padding:1.5rem 0 2.5rem;font-size:.8rem
 footer a{color:inherit}
 .caso{margin:0 0 2rem;font-size:.95rem;color:var(--gris)}
 @media(max-width:700px){header .wrap{flex-wrap:wrap}}
+.chk{flex-direction:row!important;align-items:flex-start;gap:.6rem;text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:400;line-height:1.4}
+.chk input{width:1.05rem;height:1.05rem;margin-top:.2rem;flex:0 0 auto}
+.paso2{background:#fff;border:1px solid var(--linea);padding:clamp(1.2rem,3vw,2rem);display:grid;gap:1rem;max-width:560px}
+.paso2[hidden]{display:none!important}
+.paso2 h2{font-size:1.8rem;line-height:1.08;margin:0}
+.paso2 .sub,.paso2 .resumen{font-size:.88rem;color:var(--gris);margin:0}
+.paso2 .resumen{background:var(--hueso);padding:.7rem .8rem;line-height:1.5}
+.paso2 .volver{background:none;border:0;color:var(--marino);font-size:.8rem;padding:0;justify-self:start;text-decoration:underline;cursor:pointer}
 </style></head><body>
 <header><div class="wrap"><a href="index.html"><img src="assets/10aldia-isotipo-corto-512.png" alt="10 al Día" width="690" height="390">10 al Día</a><a href="index.html">Inicio</a></div></header>
 <main><div class="wrap">
@@ -47,15 +55,32 @@ footer a{color:inherit}
   <input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <label>Nombre<input type="text" name="nombre" required autocomplete="name"></label>
   <label>WhatsApp<input type="tel" name="telefono" required autocomplete="tel" placeholder="600 000 000"></label>
+  <label>Email<input type="email" name="email" required autocomplete="email" placeholder="tucorreo@ejemplo.com"></label>
   <label>Ciudad<input type="text" name="ciudad" required autocomplete="address-level2" placeholder="Tu ciudad"></label>
   <label>Provincia<select name="provincia" required autocomplete="address-level1"><option value="">Elige provincia</option><option value="A Coruña">A Coruña</option><option value="Álava">Álava</option><option value="Albacete">Albacete</option><option value="Alicante">Alicante</option><option value="Almería">Almería</option><option value="Asturias">Asturias</option><option value="Ávila">Ávila</option><option value="Badajoz">Badajoz</option><option value="Barcelona">Barcelona</option><option value="Bizkaia">Bizkaia</option><option value="Burgos">Burgos</option><option value="Cáceres">Cáceres</option><option value="Cádiz">Cádiz</option><option value="Cantabria">Cantabria</option><option value="Castellón">Castellón</option><option value="Ceuta">Ceuta</option><option value="Ciudad Real">Ciudad Real</option><option value="Córdoba">Córdoba</option><option value="Cuenca">Cuenca</option><option value="Girona">Girona</option><option value="Granada">Granada</option><option value="Guadalajara">Guadalajara</option><option value="Gipuzkoa">Gipuzkoa</option><option value="Huelva">Huelva</option><option value="Huesca">Huesca</option><option value="Illes Balears">Illes Balears</option><option value="Jaén">Jaén</option><option value="La Rioja">La Rioja</option><option value="Las Palmas">Las Palmas</option><option value="León">León</option><option value="Lleida">Lleida</option><option value="Lugo">Lugo</option><option value="Madrid">Madrid</option><option value="Málaga">Málaga</option><option value="Melilla">Melilla</option><option value="Murcia">Murcia</option><option value="Navarra">Navarra</option><option value="Ourense">Ourense</option><option value="Palencia">Palencia</option><option value="Pontevedra">Pontevedra</option><option value="Salamanca">Salamanca</option><option value="Santa Cruz de Tenerife">Santa Cruz de Tenerife</option><option value="Segovia">Segovia</option><option value="Sevilla">Sevilla</option><option value="Soria">Soria</option><option value="Tarragona">Tarragona</option><option value="Teruel">Teruel</option><option value="Toledo">Toledo</option><option value="Valencia">Valencia</option><option value="Valladolid">Valladolid</option><option value="Zamora">Zamora</option><option value="Zaragoza">Zaragoza</option></select></label>
   <label>Barrio (opcional)<input type="text" name="barrio" placeholder="Ej.: Ruzafa, Centro…"></label>
-  <label>¿Qué te gustaría cambiar?<textarea name="comentario" rows="3" placeholder="Por ejemplo: pecho, abdomen, nariz..."></textarea></label>
+  <label>Peso aproximado (kg)<input type="number" name="peso" required min="30" max="250" step="0.1" inputmode="decimal" placeholder="Ej.: 68"></label>
+  <label>Motivo de la consulta<textarea name="comentario" required rows="3" placeholder="Por ejemplo: aumento de pecho, liposucción, rinoplastia…"></textarea></label>
+  <label class="chk"><input type="checkbox" name="acepto" required> <span>Acepto que 10 al Día use estos datos para contactarme y pasarlos a una clínica de cirugía estética de mi zona. Puedo darme de baja cuando quiera.</span></label>
   <button type="submit">Quiero mi valoración gratis</button>
   <p class="form-msg" role="status" style="display:none"></p>
   <p class="legal">Al enviar aceptas que te contactemos por teléfono o WhatsApp y que te pongamos en contacto con una clínica de cirugía estética de tu zona para darte esta información. Sin compromiso y sin coste.</p>
+  <p class="legal">Doble opt-in: después de este paso te mandamos un correo para confirmar. Hasta que no lo confirmes, no pasamos tu caso a ninguna clínica. El correo lleva un enlace de baja.</p>
 </form>
-<script src="assets/10aldia-form.js" defer></script>
+<section id="paso2" class="paso2" hidden aria-live="polite">
+  <p class="et">Paso 2 de 2 · Confirma tú</p>
+  <h2>Confirma tus datos.</h2>
+  <p class="sub">Para evitar errores, vuelve a escribir tu WhatsApp, tu peso y tu motivo. Después te llegará un correo para confirmar.</p>
+  <p class="resumen" id="confResumen"></p>
+  <label>Repite tu WhatsApp<input id="confTelefono" type="tel" autocomplete="tel"></label>
+  <label>Repite tu peso (kg)<input id="confPeso" type="number" step="0.1" min="30" max="250" inputmode="decimal"></label>
+  <label>Repite tu motivo<textarea id="confMotivo" rows="2"></textarea></label>
+  <label class="chk"><input type="checkbox" id="confAcepto"> <span>Confirmo que estos datos son míos y que quiero que 10 al Día me contacte.</span></label>
+  <button type="button" id="confEnviar">Confirmo y solicito la valoración</button>
+  <button type="button" id="confVolver" class="volver">← Corregir</button>
+  <p id="confMsg" class="legal"></p>
+</section>
+<script src="assets/10aldia-form-cirugia.js" defer></script>
 
 </div></main>
 <footer><div class="wrap">10 al Día · Toda España · <a href="mailto:hola@10aldia.com">hola@10aldia.com</a> &middot; <a href="https://wa.me/34623934095?text=Hola%2C%20quiero%20informaci%C3%B3n">WhatsApp 623 93 40 95</a> · <a href="https://10aldia.com/">10aldia.com</a> · <a href="cirugia-estetica.html">¿Eres clínica? →</a></div></footer>
